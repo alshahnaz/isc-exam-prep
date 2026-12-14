@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ISC admin practice exam</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="claude:search" content="An exam-prep engine for the SailPoint Identity Security Administrator certification, built on the 8 published exam domains. Practise in the one-option-at-a-time DOMC format, run 74-question timed simulations with no going back, and track mastery and readiness per domain. Dark navy study app like an exam simulator with spaced repetition.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1433;--card:#141f4a;--line:#2a3870;--ink:#eef1ff;--mute:#a9b3dc;--blue:#3b4fd8;--teal:#4fc1c6;--yel:#f7e463;--red:#e8452c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.1;margin:0}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 16px}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.wrap{max-width:1000px;margin:0 auto;padding:20px 16px 60px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:linear-gradient(90deg,var(--blue),var(--teal));color:#fff}
+header .wrap{padding-block:22px;display:flex;gap:14px;align-items:end;justify-content:space-between;flex-wrap:wrap}
+header h1{font-size:clamp(28px,5vw,44px)}header p{margin:6px 0 0;opacity:.92}
+.home{border:0;background:#fff2;color:#fff}
+</style>
+<header><div class="wrap"><div><h1>ISC admin exam prep</h1><p>Built on the 8 published domains of the SailPoint Identity Security Administrator exam</p></div><button class="home" id="homeBtn">Home</button></div></header>
+<style>
+.verdict{border-radius:16px;padding:18px;margin:18px 0;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}
+.verdict .big{font:800 clamp(44px,9vw,68px) "Red Hat Display";line-height:1}
+.verdict.no{background:#e8452c22;border:1px solid var(--red)}.verdict.mid{background:#f7e46318;border:1px solid var(--yel)}.verdict.go{background:#4fc1c622;border:1px solid var(--teal)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:18px 0}
+.mode{text-align:left;padding:18px;border-radius:14px}.mode b{display:block;font:800 19px "Red Hat Display";margin-bottom:4px}.mode span{color:var(--mute);font-size:14px}
+.mode.p{background:var(--blue);border-color:var(--blue)}.mode.p span{color:#dfe4ff}
+.row{display:grid;grid-template-columns:minmax(0,13em) 1fr 4.5em;gap:10px;align-items:center;padding:7px 0;font-size:14px}
+.row button{min-height:36px;padding:4px 10px;font-size:13px;text-align:left}
+.trk{height:12px;background:var(--line);border-radius:6px;overflow:hidden;display:flex}.trk i{display:block;height:100%;background:var(--teal)}.trk u{display:block;height:100%;background:#4fc1c655}
+h2{font-size:24px;margin:28px 0 8px}.note{color:var(--mute);font-size:13px}
+.plan{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--yel);border-radius:14px;padding:16px 18px;margin-top:6px}.plan h2{margin:4px 0 10px}
+.tk{display:flex;gap:12px;align-items:center;min-height:44px;padding:4px 0}.tk input{width:22px;height:22px;flex:none;accent-color:var(--teal)}.tk input:checked+span{color:var(--mute);text-decoration:line-through}
+details{margin-top:10px;color:var(--mute);font-size:14px}summary{cursor:pointer;min-height:32px}
+</style>
+<main class="wrap" id="app"></main>
+<style>
+.qhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--mute);font-size:14px;margin:10px 0}
+.prog{height:8px;background:var(--line);border-radius:4px;overflow:hidden}.prog i{display:block;height:100%;background:var(--yel)}
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:14px}
+.q h3{font:700 20px/1.35 "Red Hat Display";margin-bottom:6px}
+.stmt{background:var(--bg);border-left:4px solid var(--yel);padding:12px 14px;border-radius:8px;margin:12px 0;font-size:17px}
+.seen{font-size:14px;color:var(--mute);margin:4px 0;text-decoration:line-through}
+.yn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.yn button{font-weight:700;font-size:18px}
+.yes{background:#4fc1c633;border-color:var(--teal)}.no{background:#e8452c2a;border-color:var(--red)}
+.list{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:6px}.list li{padding:10px 12px;border-radius:8px;border:1px solid var(--line)}
+.list .ok{border-color:var(--teal);background:#4fc1c622}.list .bad{border-color:var(--red);background:#e8452c22}
+.exp{margin-top:14px;padding:14px;border-radius:10px;background:var(--bg);border:1px solid var(--line)}.g{color:var(--teal)}.r{color:var(--red)}
+.nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.main{background:var(--yel);color:#0b1433;border-color:var(--yel);font-weight:700}
+.timer{font:800 18px "Red Hat Display";color:var(--yel)}.flag{color:var(--yel)}
+textarea{width:100%;min-height:150px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px;font:14px/1.4 ui-monospace,monospace}
+code{overflow-wrap:anywhere}
+</style>
+<script>
+{
+const D=["1 Platform","2 Virtual appliances","3 Identity & lifecycle","4 Provisioning","5 Access management","6 Supporting governance","7 Sources","8 General IAM knowledge"];
+// [domain, 'Y', statement, 0=true/1=false, why]  |  [domain, 'M', prompt, [right, wrong...], why]
+const Q=[
+// 1 Platform
+[1,'M',"Which query returns identities in the Finance department?",['attributes.department:"Finance"',"department = 'Finance'","(department=Finance)","WHERE department IS Finance"],"Search uses Elasticsearch syntax; identity attributes live under attributes.*"],
+[1,'Y',"In Search, attributes.department:Fin* returns identities whose department starts with Fin.",0,"Wildcards are supported in search query strings."],
+[1,'Y',"Search queries can combine conditions with AND, OR and NOT.",0,"Boolean operators work in the Elasticsearch query syntax."],
+[1,'M',"Which search type shows the result of provisioning actions on a user's accounts?",["Account activities","Roles","Access profiles","Entitlements"],"Account activities record requested changes and whether they succeeded or failed."],
+[1,'Y',"A saved search can be subscribed to so its results are emailed on a schedule.",0,"Scheduled search subscriptions are the standard way to deliver recurring reports."],
+[1,'M',"A manager wants a weekly list of their team's inactive identities. Best option?",["Save the search and schedule a subscription for them","Run a manager certification each week","Create a role with that criteria","Write a transform"],"A scheduled subscription on a saved search delivers results by email automatically."],
+[1,'M',"Which OAuth flow does a script use with a personal access token?",["Client credentials","Implicit","Resource owner password","Device code"],"A PAT gives a client ID and secret used with the client credentials grant."],
+[1,'M',"Where do scripts request an access token for ISC APIs?",["https://{tenant}.api.identitynow.com/oauth/token","https://{tenant}.identitynow.com/login","https://login.microsoftonline.com/token","https://api.sailpoint.com/{tenant}/auth"],"The token endpoint is on the tenant's API host."],
+[1,'Y',"A personal access token can call any API, whatever its owner's user level.",1,"A PAT acts with its owner's rights and scopes, nothing more."],
+[1,'M',"An approved request never showed up in the target app. Where do you check first?",["The identity's account activity","A role composition campaign","The transform list","Password policies"],"Account activity shows whether provisioning ran and any error returned."],
+[1,'Y',"Events in Search record admin and system actions and can be used for auditing.",0,"Events capture who did what and when, which is useful for audits and troubleshooting."],
+[1,'M',"Which is a tenant security setting?",["Requiring MFA at login","Account schema","Correlation configuration","Role criteria"],"Security settings cover authentication (including MFA), network restrictions, sessions and similar."],
+[1,'Y',"Admin access to the tenant can be limited to specific IP ranges.",0,"Network security settings can restrict administrative access by IP."],
+[1,'M',"What are the two event trigger types?",["Request-response and fire-and-forget","Synchronous and batch","Push and pull","Inbound and outbound"],"Request-response waits for the subscriber's answer; fire-and-forget just notifies."],
+[1,'Y',"A fire-and-forget trigger waits for the subscriber's reply before ISC carries on.",1,"Only request-response triggers wait for a reply."],
+[1,'M',"Which use case needs a request-response trigger?",["An outside system decides on an access request before approval continues","Sending new identities to a SIEM","Emailing when aggregation finishes","Posting to chat when a campaign ends"],"When ISC needs an answer back, the trigger must be request-response."],
+[1,'M',"Which is a real ISC event trigger?",["Identity Attributes Changed","Schema Exported","Transform Compiled","Search Indexed"],"Triggers include Identity Created, Identity Attributes Changed, Access Request Submitted and others."],
+[1,'M',"Which login option checks the user's password against Active Directory?",["Pass-through authentication","SailPoint-hosted static PIN","Certificate pinning","Search subscription"],"Pass-through authentication validates credentials against a source such as AD via the VA."],
+[1,'Y',"Users can log in to ISC through the company's SAML identity provider.",0,"SSO via a SAML IdP is a supported tenant authentication option."],
+[1,'M',"What makes up a workflow?",["A trigger, actions and operators","Sources, schemas and transforms","Roles, access profiles and entitlements","Campaigns, reviewers and decisions"],"Workflows start from a trigger, then run actions and operators."],
+[1,'Y',"A workflow starts from exactly one trigger.",0,"One trigger per workflow; the steps after it can branch."],
+[1,'M',"Which workflow component branches the path based on data?",["Operator","Trigger","Action","Variable"],"Operators such as Compare Strings choose which path to follow."],
+[1,'Y',"A workflow can be tested with sample input before you enable it.",0,"Testing runs it with sample trigger data so you can check the path."],
+[1,'M',"Which workflow action calls an outside REST API?",["HTTP Request","Send Email","Compare Strings","Wait"],"HTTP Request sends calls to external services."],
+[1,'M',"Which feature exports configuration like sources, transforms and roles for backup or migration?",["SP-Config / Configuration Hub","Search subscriptions","Certification campaigns","VA cluster settings"],"SP-Config (and Configuration Hub in the UI) exports and imports configuration objects."],
+[1,'Y',"Configuration can be exported from a sandbox tenant and imported into production.",0,"That's the main migration use of SP-Config / Configuration Hub."],
+[1,'Y',"Helpdesk admins can help users with passwords but can't configure sources.",0,"Helpdesk is a limited user level."],
+[1,'M',"What sets password complexity rules for a source?",["A password policy","The identity profile","A role","A transform"],"Password policies are assigned to sources."],
+[1,'M',"What is a password sync group?",["Sources that share one password","A governance group of approvers","A list of password policies","A VA cluster"],"Changing the password on one source in the group updates the others."],
+// 2 VA
+[2,'M',"Why do you deploy a Virtual Appliance?",["To connect ISC to systems inside your network","To host the ISC user interface","To keep a permanent copy of identity data","To run certification campaigns"],"VAs run connectors close to on-prem systems and relay data to the cloud."],
+[2,'Y',"A VA needs inbound connections from the internet into your network.",1,"The VA only makes outbound connections to SailPoint."],
+[2,'M',"How does a VA talk to SailPoint's cloud?",["Outbound HTTPS (443)","Inbound SSH (22)","Inbound LDAP (389)","Inbound RDP (3389)"],"Outbound HTTPS only; no inbound firewall openings are needed."],
+[2,'Y',"SailPoint recommends at least two VAs in each cluster.",0,"Two or more VAs give redundancy for connectors."],
+[2,'Y',"VAs get software updates automatically from SailPoint.",0,"SailPoint pushes VA updates; you don't patch them by hand."],
+[2,'M',"Where do you check whether a VA is healthy?",["The Virtual Appliances page showing cluster and VA status","The Request Center","The identity profile","A certification campaign"],"Cluster and VA status (healthy or not) appear on the VA admin page."],
+[2,'M',"Which VA log shows connector activity and errors?",["ccg.log","va-audit.txt","roles.log","transforms.json"],"ccg.log is the connector gateway log on the VA."],
+[2,'M',"A VA-based source fails Test Connection. What do you check first?",["VA health and network reach from the VA to the target","Role criteria","Certification reviewers","Lifecycle states"],"Most connection failures are network, firewall, credential or VA health problems."],
+[2,'Y',"A VA-based source keeps working when every VA in its cluster is offline.",1,"VA-based connectors need a healthy VA to run."],
+[2,'Y',"A VA is a virtual machine you run on your own hypervisor or cloud platform.",0,"It's deployed from a SailPoint image in your environment."],
+[2,'M',"A VA shows as disconnected. Likely cause?",["A firewall or proxy blocking outbound HTTPS","Too many roles","A broken transform","A campaign not signed off"],"The VA must reach SailPoint outbound; proxies and firewalls are common culprits."],
+// 3 Identity & lifecycle
+[3,'Y',"An identity profile is built from exactly one authoritative source.",0,"Each profile has one authoritative source; use more profiles for more sources."],
+[3,'M',"An identity attribute has no mapping. What does the identity get?",["The attribute stays empty","The profile can't be saved","Identity creation is blocked","ISC copies the username into it"],"Unmapped attributes are allowed and stay blank."],
+[3,'M',"You changed a mapping. What makes existing identities pick up the new value?",["Processing (refreshing) the identities","Re-creating the source","Deleting all accounts","Nothing: mappings only affect new identities"],"Identity processing recalculates attributes, roles and lifecycle state."],
+[3,'Y',"A mapping can take its value from a source other than the profile's authoritative source.",0,"Mappings and transforms like accountAttribute can name any source."],
+[3,'M',"Besides choosing a source and attribute, what can a mapping add?",["A transform","A reviewer","A VA cluster","An approval scheme"],"Mappings can run the value through a transform first."],
+[3,'M',"Where are lifecycle states defined?",["In an identity profile","On each source","In access request settings","In certification campaigns"],"Each identity profile has its own lifecycle states."],
+[3,'M',"Which identity attribute holds the lifecycle state?",["cloudLifecycleState","identityState","lifecycleStatus","employeeStatus"],"cloudLifecycleState holds the current state's technical name."],
+[3,'M',"What is cloudLifecycleState for?",["It tells ISC which lifecycle state, and its actions, apply to the identity","It stores the identity's last login","It holds the VA status","It lists the identity's roles"],"Its value must match a lifecycle state's technical name for that state to apply."],
+[3,'Y',"A lifecycle state can disable accounts on selected sources when an identity enters it.",0,"Enabling or disabling accounts per source is a core lifecycle action."],
+[3,'Y',"A lifecycle state can grant access profiles automatically.",0,"Lifecycle states can assign access profiles, which is useful for birthright access."],
+[3,'Y',"A lifecycle state can send email notifications when an identity enters it.",0,"Notifications can be set per lifecycle state."],
+[3,'M',"Leavers must lose all account access on their termination date. Best design?",["An inactive lifecycle state that disables accounts on the needed sources","A quarterly certification","An SOD policy","Manual deletion by the helpdesk"],"Lifecycle state actions automate leaver disables."],
+[3,'M',"What usually sets the lifecycle state?",["The lifecycle attribute's mapping, often through a transform","The identity's manager","The last certification decision","The number of accounts"],"It's mapped like any attribute, usually by comparing HR status or dates."],
+[3,'Y',"The lifecycle mapping must output the state's technical name.",0,"For example active or inactive, exactly as defined."],
+[3,'M',"Active/inactive is driven by an HR end date. Which transform fits?",["dateCompare","concat","e164phone","split"],"Compare the end date with now and return one state or the other."],
+[3,'Y',"Unmatched accounts on a non-authoritative source create new identities.",1,"Only authoritative sources create identities; other accounts stay uncorrelated."],
+[3,'M',"What does manager correlation do?",["Links each identity to its manager's identity","Makes managers source owners","Sends approvals to managers","Correlates managers' accounts everywhere"],"It maps a source value (like manager ID) to the manager identity."],
+[3,'Y',"Deleting an identity profile deletes accounts in the target systems.",1,"Target-system accounts aren't deleted by this."],
+[3,'M',"How can you check what a mapping change will produce before saving?",["Preview it against a sample identity","Run a certification","Open the event log","Export the schema"],"The profile preview shows calculated values for a chosen identity."],
+[3,'Y',"Custom identity attributes can be created and made searchable.",0,"Searchable attributes can be used in Search queries."],
+[3,'M',"An identity's records sit in authoritative sources of two profiles. What decides which profile wins?",["Identity profile priority","Alphabetical order","Newest profile","The manager"],"Profile priority settles overlaps."],
+[3,'M',"Which transform returns the first non-empty value from a list?",["firstValid","concat","lookup","trim"],"firstValid returns the first value that isn't null."],
+[3,'M',"Which transform maps input values to outputs using a table, with a fallback?",["lookup","replace","conditional","dateMath"],"lookup uses a key/value table; the 'default' key is the fallback."],
+[3,'M',"displayName must be firstName + space + lastName. Which transform?",["concat","substring","split","upper"],"concat joins values, including literal strings."],
+[3,'M',"Which templating language does the static transform use?",["Apache Velocity","JavaScript","Python","XPath"],"static evaluates a Velocity template."],
+[3,'M',"Which transform reads an attribute from a named source's account?",["accountAttribute","identityAttribute","reference","static"],"accountAttribute takes sourceName and attributeName."],
+[3,'Y',"A transform can use another transform as its input.",0,"Transforms can be nested."],
+[3,'M',"Which transform converts LDAP time to ISO 8601?",["dateFormat","dateCompare","dateMath","substring"],"dateFormat converts between date formats."],
+[3,'M',"Which transform adds or subtracts time from a date?",["dateMath","dateFormat","dateCompare","leftPad"],"dateMath handles expressions like now+30d."],
+[3,'M',"Which transform reuses a saved transform inside another?",["reference","identityAttribute","lookup","static"],"reference calls another transform by name or ID."],
+[3,'M',"How does the conditional transform pick its output?",["Evaluates an eq expression and returns positiveCondition or negativeCondition","Runs a JavaScript function","Checks the identity's roles","Looks up a table"],"It compares values and returns one of two results."],
+[3,'Y',"Custom transforms can be created through the ISC Transforms API.",0,"The Transforms API creates, updates and lists custom transforms."],
+[3,'M',"Which transform removes leading and trailing spaces?",["trim","replace","lower","rightPad"],"trim strips whitespace at both ends."],
+[3,'M',"How is replaceAll different from replace?",["It applies a table of several patterns and replacements","It only works on dates","It changes case","It removes whitespace"],"replace handles one pattern; replaceAll takes a map of them."],
+[3,'M',"Which transform formats phone numbers in international format?",["e164phone","replaceAll","substring","normalizeNames"],"e164phone outputs E.164 numbers like +14155550100."],
+// 4 Provisioning
+[4,'M',"Which of these triggers provisioning?",["An approved access request","Saving a search","Previewing a transform","Restarting a VA"],"Requests, role assignment, lifecycle changes, revocations and attribute sync all provision."],
+[4,'Y',"Revoking access in a certification can trigger deprovisioning.",0,"Revocations are sent for removal after sign-off."],
+[4,'Y',"A lifecycle state change can trigger provisioning, such as disabling accounts.",0,"Lifecycle actions run through provisioning."],
+[4,'Y',"When a role is assigned by criteria, its access is provisioned automatically.",0,"Assignment during identity processing triggers provisioning."],
+[4,'M',"What does a source's create profile define?",["Attribute values for accounts ISC creates","Who can see the source","How often aggregation runs","Who certifies the source"],"It sets the attributes sent when provisioning a new account."],
+[4,'Y',"Create profile attributes can use transforms.",0,"Transforms and generators commonly build values like usernames."],
+[4,'M',"What in a create profile produces a username that doesn't clash with existing accounts?",["A unique account ID generator","A lookup transform","The correlation config","Role criteria"],"Unique ID generators try patterns and check for uniqueness."],
+[4,'Y',"If a user has no account on the source, granting access there can create one through the create profile.",0,"ISC creates the account first, then adds the entitlements."],
+[4,'M',"What does attribute sync do?",["Pushes identity attribute changes to mapped account attributes on sources","Copies roles between tenants","Syncs passwords","Aggregates entitlements"],"It keeps account attributes in line with identity attributes."],
+[4,'M',"How does provisioning reach a source that has no connector?",["Manual work items or tasks for someone to complete","Direct connector","Search subscription","SCIM endpoint"],"Disconnected sources get manual tasks."],
+[4,'M',"Which channel opens tickets in a service desk like ServiceNow?",["Service desk integration","Direct connector","Delimited file upload","Search subscription"],"Service desk integration turns provisioning into tickets."],
+[4,'Y',"A direct connector applies changes in the target system automatically.",0,"That's the main benefit of connected sources."],
+[4,'M',"How do you raise connector logging while troubleshooting?",["Change the log configuration for the VA cluster or connector","Edit the identity profile","Change Request Center settings","Edit role settings"],"Log levels are set per cluster/connector, typically temporarily."],
+[4,'Y',"Debug connector logging should be left on permanently.",1,"Raise it only while troubleshooting, then set it back."],
+[4,'M',"Provisioning failed with a target-side error. Where do you look?",["Account activity details and the VA's ccg.log","The role's description","The password policy","The campaign report"],"Account activity shows the error; ccg.log gives connector detail."],
+[4,'Y',"Disabling accounts needs a connector that supports enable/disable.",0,"Connector features decide which operations ISC can perform."],
+// 5 Access management
+[5,'M',"What can an access profile contain?",["Entitlements from one source","Entitlements from any number of sources","Only roles","Identities"],"An access profile bundles entitlements from a single source."],
+[5,'Y',"An access profile can hold entitlements from two sources.",1,"Use a role to combine access across sources."],
+[5,'M',"What can a role combine?",["Access profiles and entitlements across several sources","One entitlement only","Identities only","Sources only"],"Roles bundle access across sources into a business function."],
+[5,'M',"Role membership criteria can use…",["Identity attributes, account attributes and entitlements","Only the identity's name","Only manager approvals","Only CSV uploads"],"Standard criteria can check identity, account and entitlement data."],
+[5,'Y',"After changing role criteria, identities must be processed before membership updates.",0,"Role assignment happens during identity processing."],
+[5,'M',"A user meets a role's criteria but doesn't have the role. What do you check first?",["The identity's attribute values and whether it's been processed since","Re-create the VA","Delete the role","Start a certification"],"Wrong data or no processing yet are the usual causes."],
+[5,'Y',"A role can be assigned by criteria and also be requestable.",0,"Both assignment methods can apply to the same role."],
+[5,'Y',"An access profile needs an owner.",0,"Owner is required."],
+[5,'M',"What do user levels control?",["Which admin capabilities a person has in ISC","Which entitlements they get on sources","Password complexity","VA routing"],"User levels grant admin capabilities in the tenant."],
+[5,'M',"Which user level manages only the sources tied to its governance groups?",["Source sub-admin","Org admin","Helpdesk","Report admin"],"Sub-admins are scoped by governance group."],
+[5,'M',"Which user level is meant for managing roles?",["Role admin","Report admin","Helpdesk","Cert admin"],"Role admins manage roles without full admin rights."],
+[5,'M',"Which user level runs certification campaigns without full admin?",["Cert admin","Helpdesk","Report admin","Source sub-admin"],"Cert admins create and manage campaigns."],
+[5,'M',"What is an entitlement?",["A permission or group on a source","A bundle of roles","An identity attribute","A VA setting"],"Entitlements are the fine-grained access on a source."],
+[5,'Y',"Entitlements come into ISC through entitlement aggregation.",0,"Entitlement aggregation loads them as objects."],
+[5,'Y',"Entitlements can be marked privileged.",0,"The privileged flag highlights high-risk access."],
+[5,'Y',"Individual entitlements can be made requestable.",0,"Users can request entitlements directly."],
+[5,'M',"Which access types does ISC model?",["Roles, access profiles and entitlements","Sources, transforms and schemas","Campaigns, policies and events","Identities, VAs and clusters"],"These three make up the access model."],
+[5,'M',"An identity loses a role. What happens to its entitlements?",["They're removed unless another assignment still grants them","They always stay","The account is deleted","The identity is disabled"],"Access still granted by another path stays."],
+[5,'M',"Best object for everything a Finance analyst needs across AD, SAP and Workday?",["Role","Access profile","Entitlement","Source"],"Roles span sources."],
+// 6 Governance
+[6,'M',"Correct access request order?",["Request, approval, provisioning, completion","Provisioning, request, approval","Approval, request, provisioning","Certification, request, provisioning"],"Requests are approved before provisioning runs."],
+[6,'M',"Where do users request access?",["Request Center","Admin > Sources","Search","Certifications"],"Request Center lists requestable roles, access profiles and entitlements."],
+[6,'Y',"Users can request access for others if the request settings allow it.",0,"Requesting for others is a configurable setting."],
+[6,'M',"Which is a valid approver for an access profile request?",["Governance group","The requester's peer","The VA","The source schema"],"Approvers can be manager, owner, source owner, app owner or a governance group."],
+[6,'M',"What is a governance group?",["Identities that make access decisions as a team","A group of sources","An AD security group","A type of role"],"Any member can act for the group."],
+[6,'Y',"An access profile can have several approval levels that run in sequence.",0,"Approvals can chain, e.g. manager then owner."],
+[6,'Y',"If the first approver rejects, later approval levels still run.",1,"A rejection ends the request."],
+[6,'M',"A manager is going on leave. How do they keep approvals and reviews moving?",["Set up work reassignment to a delegate","Disable their identity","Delete pending requests","Change their lifecycle state"],"Work reassignment forwards their work items to someone else."],
+[6,'Y',"Work reassignment can forward access request approvals and certifications to another identity.",0,"That's what it's for."],
+[6,'Y',"A reviewer can reassign individual certification items.",0,"Items can go to someone better placed to decide."],
+[6,'M',"Correct certification lifecycle?",["Staged, active, decisions, sign-off, remediation","Active, staged, sign-off, decisions","Remediation, decisions, staged, active","Sign-off, staged, active, decisions"],"Staged campaigns are activated, reviewed, signed off, then revoked access is removed."],
+[6,'M',"A campaign built but not started, which you can still check, is…",["Staged","Archived","Signed","Remediated"],"Staged lets you preview before activating."],
+[6,'Y',"Revocations take effect only after the reviewer signs off.",0,"Sign-off finalizes decisions."],
+[6,'M',"What happens to revoked access?",["It goes to remediation to be removed","It moves to the reviewer","Nothing: revoke is advisory","The identity is deleted"],"Revocations become removal tasks or manual work items."],
+[6,'Y',"Certification campaigns can recur on a schedule.",0,"E.g. quarterly manager reviews."],
+[6,'Y',"Reviewers can approve or revoke each item in a campaign.",0,"Approve keeps access; revoke removes it after sign-off."],
+[6,'M',"Which is NOT an ISC certification type?",["Lifecycle campaign","Manager campaign","Source owner campaign","Role composition campaign"],"Types are Manager, Search, Source Owner and Role Composition."],
+[6,'M',"Who reviews in a manager campaign?",["Each identity's manager","The source owner","The org admin","The identity itself"],"Managers review their direct reports."],
+[6,'M',"What does a role composition campaign review?",["What a role contains and its criteria","Who holds the role","Password policies","Source schemas"],"It checks the role definition, not its members."],
+[6,'M',"What defines the scope of a search campaign?",["A search query","The manager hierarchy","One source","A lifecycle state"],"It reviews what a query returns."],
+[6,'M',"What does a source owner campaign review?",["Access on the owner's sources","Role definitions","Managers","Transforms"],"Source owners review accounts and entitlements on their sources."],
+[6,'M',"Which policy type flags identities holding two conflicting access items?",["Separation of duties (SOD) policy","Password policy","Lifecycle policy","Correlation policy"],"SOD policies define access that shouldn't be held together."],
+[6,'Y',"Potential SOD violations can be shown when access is requested.",0,"Preventive checks run at request time."],
+[6,'M',"Who is responsible when an SOD violation is found?",["The policy's violation owner","The VA","The schema owner","The requester's peers"],"Each SOD policy has a violation owner."],
+// 7 Sources
+[7,'M',"What is a source?",["A connection to a system holding accounts and/or entitlements","A bundle of roles","A user level","A transform"],"Sources are how ISC reads and writes account data."],
+[7,'M',"Which two aggregation types load data from a source?",["Account and entitlement aggregation","Role and access profile aggregation","Identity and lifecycle aggregation","Event and search aggregation"],"Accounts and entitlements are aggregated separately."],
+[7,'Y',"Entitlement aggregation loads things like groups separately from accounts.",0,"Entitlements become their own objects."],
+[7,'Y',"Delta aggregation fetches only changes since the last run, where the connector supports it.",0,"Faster than full aggregation on large sources."],
+[7,'Y',"Aggregations can be scheduled.",0,"Sources can aggregate on a schedule."],
+[7,'M',"How do you load data into a Delimited File source?",["Upload a CSV","Install an agent on the file","Run a certification","Build a workflow"],"Delimited File sources are fed by CSV uploads."],
+[7,'M',"Which generic connector fits an in-house app with a REST API?",["Web Services","Delimited File","Active Directory","Workday"],"Web Services is the generic connector for REST/SOAP apps."],
+[7,'M',"Which generic connector fits an app that exposes a SCIM 2.0 endpoint?",["SCIM 2.0","JDBC","LDAP","Delimited File"],"SCIM 2.0 connects to any SCIM-compliant service."],
+[7,'M',"Which generic connector fits an app that keeps users in a SQL database?",["JDBC","Web Services","SCIM 2.0","Delimited File"],"JDBC reads and writes database tables."],
+[7,'M',"What does correlation configuration do?",["Matches accounts to identities using attribute rules","Sets password rules","Schedules campaigns","Defines approvals"],"It compares account and identity attributes."],
+[7,'M',"An account isn't linked to any identity. What is it called?",["Uncorrelated","Orphaned entitlement","Disabled","Authoritative"],"It didn't match any identity."],
+[7,'Y',"An admin can manually correlate an uncorrelated account.",0,"Accounts can be linked to an identity by hand."],
+[7,'M',"Most accounts are uncorrelated after the first aggregation. Likely cause?",["Correlation rules don't match account values to identity attributes","VA logs are too big","Roles aren't requestable","Campaigns aren't signed off"],"Fix the attribute pairing in correlation config."],
+[7,'M',"An account was deleted in the target. What happens at the next full aggregation?",["It's removed from ISC","The identity is deleted","Nothing changes","It's re-created"],"ISC mirrors the target system."],
+[7,'Y',"Until aggregation runs, ISC can still show an account already deleted in the target.",0,"ISC only learns of changes when it aggregates."],
+[7,'M',"Where do you look for errors from a failed aggregation?",["The source's aggregation status and related events","The Request Center","A role's criteria","The password policy"],"Aggregation results and errors are recorded per source and as events."],
+[7,'M',"Which schema attribute uniquely identifies an account in the target?",["The account ID attribute","Display name","Group attribute","Manager attribute"],"The schema marks account ID and account name attributes."],
+[7,'Y',"After changing the account schema you may need to aggregate again.",0,"New attributes fill in at the next aggregation."],
+[7,'M',"What is an account's native identity?",["Its unique ID in the target system","Its ISC identity ID","Its search display name","The VA hostname"],"It's the account ID value from the schema."],
+[7,'M',"What is the source owner used for?",["Approvals and source owner reviews","Running the VA","Storing passwords","Generating usernames"],"Owners approve and review access on their source."],
+[7,'Y',"SaaS connectors run in SailPoint's cloud without a VA.",0,"VAs are for VA-based, often on-prem, connectors."],
+// 8 General
+[8,'M',"What does identity governance and administration (IGA) focus on?",["Who has access, whether they should, and proving it","Filtering network packets","Endpoint antivirus","Database backups"],"IGA covers lifecycle, requests, reviews and policies."],
+[8,'M',"Authentication answers which question?",["Who are you?","What can you do?","How much storage do you have?","Where is the server?"],"Authentication proves identity; authorization grants permissions."],
+[8,'Y',"Authorization decides what an authenticated user may do.",0,"Authorization comes after authentication."],
+[8,'M',"What does federation let users do?",["Use one identity provider's login across apps in other domains","Copy passwords to every app","Share VAs between tenants","Merge identities"],"Trust between IdP and apps enables SSO across domains."],
+[8,'M',"Which are federation protocols?",["SAML and OpenID Connect","SMTP and POP3","SSH and RDP","DNS and DHCP"],"SAML and OIDC are the common federation standards."],
+[8,'M',"In SAML, who issues the assertion?",["The identity provider","The service provider","The browser","A certificate authority"],"The IdP authenticates the user and issues the assertion."],
+[8,'M',"Which is a possession factor?",["An authenticator app on a phone","A password","A fingerprint","A security question"],"Possession = something you have."],
+[8,'Y',"A password plus a security question counts as MFA.",1,"Both are knowledge factors; MFA needs different factor types."],
+[8,'M',"Why do auditors ask for access certifications?",["Evidence that access is reviewed for rules like SOX","Faster logins","Less VA load","To create identities"],"Certifications prove periodic access review."],
+[8,'M',"Which regulation targets controls over financial reporting?",["SOX","GDPR","HIPAA","PCI DSS"],"Sarbanes-Oxley covers financial reporting controls."],
+[8,'Y',"Least privilege means users get only the access their job needs.",0,"It limits damage from misuse or compromise."],
+[8,'M',"Joiner-mover-leaver describes…",["Identity lifecycle events","Approval levels","VA cluster states","Transform types"],"People join, change roles and leave; IGA automates each."]
+];
+// Hard scenario bank: [objective, 'M'|'Y', prompt, options(right first)|0/1, why incl. the trap]
+const H=[
+["1.1",'M',"You need every identity that has any account on the source named Active Directory. Which query?",['@accounts(source.name:"Active Directory")','source.name:"Active Directory"','attributes.source:"Active Directory"','accounts = "Active Directory"'],"The @accounts(...) nested filter searches inside each identity's accounts. A plain source.name filter doesn't look through the accounts list, and the other two aren't valid syntax."],
+["1.1",'M',"An admin searches attributes.department:Human Resources without quotes. What happens?",["The words are treated separately, so results can include unrelated matches","Search returns an error","It works exactly like the quoted version","It always returns nothing"],"Unquoted multi-word values split into separate terms. Quote phrases: attributes.department:\"Human Resources\"."],
+["1.1",'M',"Find identities whose last name starts with Kh.",["attributes.lastname:Kh*","attributes.lastname:\"Kh*\"","lastname LIKE 'Kh%'","attributes.lastname~Kh"],"Wildcards work unquoted. Inside quotes the * is taken literally, and LIKE is SQL, not search syntax."],
+["1.1",'Y',"A saved search shows the results as they were on the day it was saved.",1,"A saved search re-runs its query every time, so the results are always current."],
+["1.2",'M',"The security lead wants a CSV of everyone with privileged entitlements in their inbox every Monday. Best option?",["A saved search with a weekly subscription to the lead","A weekly certification campaign","Give the lead the Admin level","Export SP-Config every week"],"Subscriptions deliver saved search results on a schedule. A campaign asks for decisions, which is more than needed, and Admin breaks least privilege."],
+["1.2",'Y',"A search subscription can send results on a recurring schedule, such as weekly.",0,"Schedules are set on the subscription."],
+["1.3",'M',"A script worked yesterday. Today every call returns 401, and nobody touched the PAT. Most likely cause?",["The script reused an expired access token instead of requesting a new one","The VA is offline","The source isn't authoritative","Search is re-indexing"],"Access tokens expire. Request a new token from the token endpoint whenever the old one runs out."],
+["1.3",'M',"Where does the access token go on each API call?",["Authorization: Bearer <token> header","In the URL query string","In a cookie","In the JSON body"],"Bearer tokens go in the Authorization header. Never put them in URLs."],
+["1.3",'Y',"A PAT can do more than its owner's user level allows if you select broad scopes.",1,"Scopes can only narrow what the owner can already do."],
+["1.4",'M',"On a source with no connector, an approved request shows Pending for days. Why?",["A manual work item is waiting for someone to complete it","The VA is down","The schema is missing","The campaign isn't signed off"],"Disconnected sources create manual work items. Nothing completes until the assignee marks the task done."],
+["1.4",'M',"Which shows that a provisioning attempt failed, with the target system's error text?",["The account activity details","The identity profile","A role composition campaign","The event trigger list"],"Account activity records each operation's status and error."],
+["1.5",'M',"A contractor will only help users with password issues. Which user level?",["Helpdesk","Admin","Source admin","Role admin"],"Helpdesk covers support tasks without any configuration rights."],
+["1.5",'M',"Policy: admins may only use ISC from the corporate network. Where do you enforce it?",["Network (IP) restrictions in the tenant's security settings","A lifecycle state","An SOD policy","The VA firewall"],"IP restrictions on admin access belong to tenant security settings. The VA firewall controls connector traffic, not who can use the ISC UI."],
+["1.5",'Y',"ISC can require MFA when users sign in.",0,"MFA is set in the authentication security settings."],
+["1.6",'M',"Every new identity must be sent to Splunk the moment it's created. Which trigger setup?",["Identity Created, fire-and-forget","Identity Created, request-response","Access Request Pre-Approval","A scheduled search subscription"],"Splunk only needs to be told, not to answer, so use fire-and-forget. A scheduled search isn't real time."],
+["1.6",'M',"Which trigger lets an outside system act on an access request before it goes to approvers?",["Access Request Pre-Approval","Identity Created","Account Aggregation Completed","Certification Signed Off"],"Pre-Approval is request-response: ISC waits for the outside system's answer."],
+["1.6",'M',"Ops want an alert whenever an aggregation finishes. Which trigger?",["Account Aggregation Completed (fire-and-forget)","Access Request Pre-Approval (request-response)","Identity Attributes Changed","Provisioning Completed"],"It fires when an aggregation finishes, and ISC doesn't need an answer back."],
+["1.7",'M',"The company signs in to every app through its corporate SAML identity provider and wants ISC to work the same way. What do you set up?",["SSO with the SAML IdP","Pass-through authentication to AD","SailPoint-managed passwords","A PAT for each user"],"The IdP authenticates users and sends ISC an assertion. Pass-through only checks a password against a source."],
+["1.7",'M',"There's no IdP, but users should sign in to ISC with their AD password. What do you set up?",["Pass-through authentication to the AD source","SAML SSO","Static PINs","SCIM provisioning"],"Pass-through validates the password against AD through the VA."],
+["1.7",'Y',"Pass-through authentication to an on-prem AD works without a VA.",1,"The password check reaches AD through the VA."],
+["1.8",'M',"A workflow does nothing in production. Where do you look first?",["The workflow's execution history","Events search only","ccg.log on the VA","The identity profile"],"Execution history shows each run, the step reached and any error."],
+["1.8",'M',"Which of these is an action, not an operator?",["Send Email","Compare Strings","Compare Numbers","Verify Data Type"],"Actions do work. Compare and verify steps are operators that steer the path."],
+["1.8",'M',"A workflow must run on the 1st of every month. Which trigger type?",["Scheduled","Event","External","Request-response"],"Time-based runs use a scheduled trigger."],
+["1.9",'M',"Before a large transform change you want a restore point. What do you do?",["Export a backup with SP-Config / Configuration Hub","Take screenshots of each transform","Create a search subscription","Clone the VA"],"A configuration export can be re-imported if the change goes wrong."],
+["1.9",'Y',"SP-Config can move identities and their accounts between tenants.",1,"It moves configuration objects, not your identity population."],
+["2.1",'M',"Which statement about VAs is true?",["They connect ISC to systems inside your network, using outbound connections only","They host the ISC UI for internal users","They store the master copy of identities","They need inbound 443 from SailPoint"],"VAs run connectors locally and call out to SailPoint. The cloud holds identity data."],
+["2.1",'M',"Why deploy two VAs in a cluster?",["So connectors keep working if one VA fails","Each source needs its own VA","To double identity storage","One VA serves the UI, the other the API"],"Redundancy. Any healthy VA in the cluster can run the cluster's connector work."],
+["2.2",'M',"One of the two VAs in a cluster is down. Which is right?",["The cluster still works but has no redundancy; fix it soon","All sources on the cluster stop","SailPoint moves the sources to the cloud","Aggregations switch to CSV"],"One healthy VA keeps the cluster working, but another failure would stop it."],
+["2.2",'Y',"You can see each VA's status on the Virtual Appliances admin page.",0,"Cluster and per-VA health are shown there."],
+["2.3",'M',"Every source on one cluster fails, but SaaS sources work. What do you suspect?",["The VA cluster or its network","The identity profile","Role criteria","The Request Center"],"A failure across one whole cluster points to the VAs or their connectivity."],
+["2.3",'M',"One AD source fails with connection refused; other sources on the same VA are fine. Most likely?",["A firewall, host or port problem between the VA and that domain controller","The VA is offline","The cluster needs a third VA","The identity profile is wrong"],"The VA works for other sources, so look at the path to that one target."],
+["2.3",'Y',"After fixing a connectivity problem, Test Connection on the source is a quick way to confirm the fix.",0,"It checks that the VA can reach and log in to the target."],
+["3.1",'M',"Contractors live in a separate CSV source from HR employees. Both need identities. Best design?",["Two identity profiles, each with its own authoritative source","One profile using both sources","Correlate contractors to HR identities","A role for contractors"],"One profile has one authoritative source, so each population gets its own profile."],
+["3.1",'M',"A contractor becomes an employee and now appears in both authoritative sources. Which profile applies?",["The one with higher identity profile priority","The newest profile","The one created first alphabetically","Both at once"],"Profile priority settles overlaps."],
+["3.1",'Y',"Saving a mapping change updates every identity immediately, with no processing.",1,"Identities must be processed before they pick up new values."],
+["3.3",'M',"HR has no email, but AD has mail. How do you fill the identity email?",["Map email from the AD source's mail attribute","Make AD authoritative too","Leave email blank","Type emails in by hand"],"Mappings can read from non-authoritative sources, for example with accountAttribute."],
+["3.3",'Y',"HR has phone numbers for only some people. You can still map phone; the rest stay blank.",0,"Missing data just leaves the attribute empty."],
+["3.3",'Y',"Every identity attribute must be mapped, even when no source holds the data.",1,"Unmapped attributes are allowed."],
+["3.4",'M',"Email should come from AD mail; if that's empty, HR personalEmail; if both are empty, none@company.com. Which transform?",["firstValid with three values","conditional","lookup","concat"],"firstValid returns the first non-null value in order. A static fallback can be the last value."],
+["3.4",'M',"Department codes 100/200/300 map to Finance/HR/IT, and any unknown code becomes Other. Which transform?",["lookup with a default entry","firstValid","dateCompare","replace"],"lookup maps values from a table; the 'default' key catches anything not listed."],
+["3.4",'M',"HR status T should give inactive; anything else active. No dates involved. Which fits best?",["conditional","dateCompare","concat","e164phone"],"conditional evaluates an eq expression and returns positiveCondition or negativeCondition."],
+["3.4",'M',"Hire date arrives as MM/dd/yyyy and must be stored as ISO 8601. Which transform?",["dateFormat","dateCompare","dateMath","substring"],"dateFormat converts formats. dateCompare compares dates, and dateMath adds or subtracts time."],
+["3.4",'M',"Username = first initial + last name, all lowercase. How?",["Nest substring and concat inside lower","One lookup transform","dateMath","e164phone"],"substring takes the initial, concat joins, lower changes the case."],
+["3.4",'M',"The same complex logic is needed in five mappings. How do you avoid copying it?",["Save it once and use reference transforms","Paste the JSON five times","Use firstValid","Use a workflow"],"reference calls a saved transform by name."],
+["3.4",'Y',"The static transform supports Velocity logic such as #if.",0,"static evaluates Apache Velocity templates."],
+["3.5",'M',"The prehire state should start 7 days before startDate. Which transforms?",["dateMath (startDate minus 7 days) inside dateCompare against now","concat and lookup","dateFormat alone","firstValid"],"dateMath shifts the date; dateCompare decides which state applies."],
+["3.5",'Y',"Two identity profiles can have different sets of lifecycle states.",0,"Lifecycle states are defined per profile."],
+["3.6",'M',"The leaver state must disable AD and ServiceNow but leave Workday alone. How?",["Select only AD and ServiceNow for account disabling in that state","Disable all sources","Run a certification","Add an SOD policy"],"Account actions are chosen per source in each lifecycle state."],
+["3.6",'M',"Every active employee should get base access (email, VPN) automatically. Which lifecycle feature?",["Access profiles assigned by the lifecycle state","A certification","An SOD policy","A search subscription"],"Lifecycle states can grant birthright access profiles."],
+["3.6",'Y',"A lifecycle state can disable accounts even when the connector doesn't support disabling.",1,"The connector must support the operation."],
+["3.7",'M',"The lifecycle mapping outputs Inactive, but the state's technical name is inactive. Result?",["The inactive state's actions don't apply","It works anyway","The profile can't be saved","ISC creates a new state"],"The output must match the technical name exactly. Keep the mapping's outputs identical to the technical names."],
+["3.7",'M',"Where do you check which lifecycle state an identity is in right now?",["Its cloudLifecycleState value on the identity","The VA page","The source schema","A campaign"],"The identity attribute holds the current state."],
+["4.1",'M',"Which of these does NOT trigger provisioning by itself?",["Saving a search","An approved access request","An identity starting to match role criteria","A revoke after sign-off"],"Searches only read data."],
+["4.1",'M',"HR changes someone's department, and AD's department updates automatically. What did that?",["Attribute sync","A lifecycle state","A certification","Correlation"],"Attribute sync pushes identity attribute changes to mapped account attributes."],
+["4.2",'M',"Two people named J Smith need AD accounts without usernames clashing. Which part of source provisioning handles this?",["A unique account ID generator in the create profile","Correlation configuration","The account schema","An SOD policy"],"Generators try patterns until they find a free value."],
+["4.2",'M',"New AD accounts fail because a required attribute is blank. Where do you fix it?",["The AD source's create profile","The correlation config","Role criteria","The identity profile priority"],"The create profile supplies attribute values for new accounts."],
+["4.2",'Y',"Correlation configuration decides attribute values for new accounts.",1,"Correlation links existing accounts. The create profile builds new ones."],
+["4.3",'M',"An app has no connector, and IT tracks every change in ServiceNow tickets. Best channel?",["Service desk integration","Manual work items","Direct connector","Delimited File upload"],"Service desk integration opens and tracks tickets. Manual work items stay inside ISC."],
+["4.3",'M',"A small app has no connector, and its owner is happy to make changes by hand from ISC tasks. Best channel?",["Manual work items","Service desk integration","Direct connector","SCIM 2.0"],"Manual work items assign the change to a person inside ISC."],
+["4.4",'M',"You need detailed errors for one AD source for an hour. What do you do?",["Raise that connector's log level temporarily, then set it back","Set DEBUG permanently for everything","Restart the VA","Delete and re-create the source"],"Keep the change temporary and narrow."],
+["4.4",'Y',"Higher log levels add load and can expose sensitive data, so use them only temporarily.",0,"That's why debug logging should be switched back."],
+["4.5",'M',"Account activity shows Failed: insufficient rights. Fix?",["Give the connector's service account the needed rights on the target","Re-approve the request","Change the role","Create a new identity profile"],"The target system refused the change, so the connector's account needs permission."],
+["4.5",'M',"Access was approved but nothing appears in the target. What do you check first?",["The identity's account activity","Role composition","The transform list","Password policies"],"Start where the provisioning result is recorded."],
+["5.1",'M',"A team lead should manage only the three sources her team owns. Which setup?",["Source sub-admin, scoped by a governance group","Source admin","Admin","Helpdesk"],"Sub-admin rights are limited to the sources linked to her governance groups."],
+["5.1",'M',"An auditor needs to run reports but must change nothing. Which user level?",["Report admin","Admin","Role admin","Source admin"],"Least privilege: reporting only."],
+["5.1",'Y',"ISC user levels give people access inside target apps such as AD.",1,"User levels are ISC admin rights. App access comes from entitlements."],
+["5.2",'M',"You want high-risk AD groups such as Domain Admins to stand out in reviews. What do you do?",["Mark those entitlements as privileged","Delete them from ISC","Put them in a role","Make them unrequestable"],"The privileged flag highlights risky access."],
+["5.2",'M',"An AD group created yesterday doesn't appear in ISC. Why?",["Entitlement aggregation hasn't run since then","Account aggregation loads groups","A role must be created first","A transform is missing"],"Groups arrive through entitlement aggregation."],
+["5.3",'M',"Three AD groups are always granted together. Best object?",["Access profile","Role","Governance group","Identity profile"],"Same-source bundles are access profiles."],
+["5.3",'M',"Service Desk Agent = AD groups + a ServiceNow role. Best object?",["Role","Access profile","Entitlement","Source"],"It spans sources, so it's a role."],
+["5.4",'M',"Role criteria: department = Finance AND location = Chennai. A Finance user is in Bangalore. Result?",["No role","Gets the role","Gets half the role","An approval is sent"],"AND needs every condition to match."],
+["5.4",'M',"Role criteria check the AD group VPN-Users. Someone adds a user to that group directly in AD. When does the user get the role?",["After the next aggregation and identity processing","Immediately","Never; criteria can't use entitlements","Only after a certification"],"ISC must first see the new group membership, then process the identity."],
+["5.5",'M',"HR changes a user's department and their role-granted access disappears. Most likely?",["Expected: the criteria no longer match, so the access is removed","A VA failure","A transform bug","A campaign revoked it"],"Criteria-based roles follow the data."],
+["5.5",'Y',"Before re-creating a role that isn't assigning, check the identity's data and whether it has been processed.",0,"Data and processing cause most problems."],
+["6.1",'M',"A user can't find an access profile in the Request Center. Likely cause?",["It isn't marked requestable","It has no entitlements","The VA is down","The user is a manager"],"Only requestable items appear."],
+["6.1",'M',"Correct order for an access request?",["Submit, approvals, provisioning, completion","Provisioning, approvals, submit","Approvals, submit, provisioning","Certification, submit, provisioning"],"Nothing is provisioned until approvals finish."],
+["6.2",'M',"A reviewer gets items for an app they don't know. Best move?",["Reassign those items to someone who knows the app","Approve them all","Revoke them all","Skip sign-off"],"Reassignment gets the decision to the right person."],
+["6.2",'Y',"Work reassignment can forward a manager's approvals to a delegate while they're away.",0,"That's what it's for."],
+["6.3",'M',"Approvals: manager, then source owner. The manager approves and the source owner rejects. Result?",["The request is rejected; nothing is provisioned","Access is provisioned","It goes back to the manager","An admin decides"],"Any rejection ends the request."],
+["6.3",'M',"A governance group of five people is the approver. How many must approve?",["One member's decision counts for the group","All five","A majority","Two"],"Any member can act for the group."],
+["6.4",'M',"You want to check reviewer assignments before reviewers get any emails. What do you do?",["Create the campaign and review it while staged","Activate and watch","Sign off first","Run remediation"],"Staged campaigns can be checked before activation."],
+["6.4",'M',"Correct campaign order?",["Staged, active, decisions, sign-off, remediation","Active, staged, sign-off, decisions","Sign-off, staged, decisions","Remediation, active, staged"],"Remediation always follows sign-off."],
+["6.5",'M',"SAP's owner must review all SAP access. Which campaign?",["Source owner","Manager","Role composition","Search"],"Source owner campaigns review a source's access."],
+["6.5",'M',"Review only privileged entitlements across the company. Which campaign?",["Search","Manager","Source owner","Role composition"],"A search campaign takes its scope from a query, such as privileged entitlements."],
+["6.5",'M',"Check that the Finance role still contains the right access profiles. Which campaign?",["Role composition","Manager","Source owner","Search"],"It reviews the role's contents, not who holds it."],
+["6.6",'M',"One person must never both create vendors and approve payments. What do you build?",["An SOD policy","A password policy","A lifecycle state","A role"],"SOD policies define conflicting access."],
+["6.6",'M',"You want to warn about conflicts when access is requested, and also find conflicts people already have. Which describes this?",["Preventive checks at request time plus detective checks on existing access","Two password policies","Two campaigns","Two lifecycle states"],"SOD can stop new violations and find existing ones."],
+["7.1",'M',"AD has 200,000 accounts; full aggregation takes hours, but you only need changes hourly. Best option?",["Delta aggregation, where supported","More full aggregations","A bigger VA","CSV uploads"],"Delta reads only what changed."],
+["7.1",'M',"New AD groups don't appear in ISC, but new accounts do. Why?",["Entitlement aggregation isn't running or scheduled","Account aggregation is broken","The VA is down","Correlation is wrong"],"Accounts and entitlements aggregate separately."],
+["7.2",'M',"You added employeeType to the AD account schema, but values are blank. Next step?",["Run account aggregation","Create a role","Restart the VA","Edit the identity profile priority"],"New schema attributes fill in at the next aggregation."],
+["7.2",'M',"A new column was added to a Delimited File source's CSV, but values don't appear. Fix?",["Add the attribute to the schema, then upload again","Restart the VA","Create a transform","Run a campaign"],"The schema decides which columns are read."],
+["7.3",'M',"Service accounts (svc_*) show as uncorrelated. Usual handling?",["Expected: they have no human identity, so handle them under your service account process","Make the source authoritative","Create identities by hand for each","Put them in a role"],"Not every account belongs to a person."],
+["7.3",'M',"Most accounts on a new source are uncorrelated. Accounts look like jsmith, and identities have uid jsmith. Fix?",["Correlate the account name to uid in the correlation config, then aggregate again","Correlate every account by hand","Make the source authoritative","Run entitlement aggregation"],"Fix the rule first; correlate by hand only the leftovers."],
+["7.4",'M',"An account is removed from ISC but still exists in AD. What happens at the next aggregation?",["It comes back","It stays gone","AD deletes it","The identity is deleted"],"ISC mirrors the target system."],
+["7.4",'Y',"When an account is deleted in the target, the next full aggregation removes it from ISC.",0,"ISC reflects the source."],
+["7.5",'M',"A vendor app offers a JSON REST API, but not SCIM. Which connector?",["Web Services","SCIM 2.0","JDBC","LDAP"],"Web Services handles custom REST and SOAP APIs."],
+["7.5",'M',"A legacy app can only produce a nightly CSV export. Which connector?",["Delimited File","Web Services","SCIM 2.0","JDBC"],"Delimited File reads CSV files."],
+["7.5",'M',"An app stores users in a directory server reachable over LDAP. Which generic connector?",["LDAP","JDBC","Delimited File","SCIM 2.0"],"Match the connector to how the app exposes its users."],
+["7.6",'M',"Aggregation fails every night at 2 AM. Where do you find the error?",["The source's aggregation status/history and related events","The Request Center","Role criteria","The password policy"],"Each aggregation's result is recorded against the source."],
+["7.7",'Y',"A source can exist only to supply one attribute, such as phone number, to identities.",0,"Non-authoritative sources often feed single attributes into mappings."],
+["7.7",'Y',"Every source creates identities.",1,"Only authoritative sources do."],
+["8.1",'M',"Which of these is an IGA activity rather than access management?",["Quarterly access reviews","SSO login to an app","MFA prompt at sign-in","Password entry"],"IGA governs who should have access. Access management handles login."],
+["8.2",'M',"GDPR mainly protects…",["Personal data of people in the EU","Financial reporting","Card payments","US health records"],"SOX is finance, PCI DSS is card data, HIPAA is US health data."],
+["8.2",'Y',"Certification evidence helps prove access controls to auditors.",0,"Reviews show access is checked regularly."],
+["8.3",'M',"Which is authorization?",["Granting a user the Finance group","Logging in with a password","Approving an MFA push","Scanning a fingerprint"],"Authorization decides what someone may do; the others prove who they are."],
+["8.4",'M',"Users sign in to ISC through the corporate IdP. In SAML terms, ISC is the…",["Service provider","Identity provider","Certificate authority","Assertion issuer"],"The IdP issues the assertion; the service provider (here ISC) consumes it."],
+["8.4",'M',"OpenID Connect is built on top of…",["OAuth 2.0","LDAP","Kerberos","SCIM"],"OIDC adds an identity layer to OAuth 2.0."],
+["8.5",'M',"Which is an inherence factor?",["Fingerprint","Hardware key","PIN","Authenticator app"],"Inherence = something you are."],
+["8.5",'Y',"A PIN plus a hardware security key is multi-factor.",0,"Knowledge plus possession: two different categories."]
+];
+// Lessons: [objective, title, what to know, exam trap]
+const LS=[
+["1.1","Search queries and results","ISC Search uses Elasticsearch query-string syntax. Identity attributes sit under attributes.* (attributes.department:\"Finance\"). Quote values with spaces, use * for wildcards, combine with AND / OR / NOT and group with brackets. Nested filters such as @accounts(source.name:\"Active Directory\") narrow on related objects. Pick the right search type first: identities, access (roles, access profiles, entitlements), account activities or events.","Unquoted multi-word values, or searching identities when the answer lives in account activities or events."],
+["1.2","Search reports and schedules","Save a search, choose its columns, then add a subscription with recipients and a schedule; results arrive by email. This is the standard way to deliver recurring reports without admin access for the reader.","Confusing a scheduled search with a certification campaign. Reports show data; campaigns ask for decisions."],
+["1.3","Authenticating to the REST API","Create a personal access token (client ID + secret), call https://{tenant}.api.identitynow.com/oauth/token with the client credentials grant, then send the token as a Bearer header. Tokens expire and must be renewed. A PAT can never do more than its owner's user level and chosen scopes allow.","Thinking a PAT bypasses user levels, or using the UI login URL instead of the API host."],
+["1.4","Monitoring provisioning","Account activities show each change, its source, status and any error. The identity's details show accounts and recent activity. Events add audit context. Manual work items show tasks waiting on people for disconnected sources.","Looking at role or campaign screens to find out why something wasn't provisioned."],
+["1.5","Security administration","Give admins the lowest user level that does the job. Use security settings for MFA, network (IP) restrictions for admin access and session limits. Review who holds admin levels and PATs regularly.","Granting full Admin when Helpdesk, Source sub-admin, Role admin or Cert admin would do."],
+["1.6","Event trigger use cases","Fire-and-forget triggers notify a subscriber and move on (send new identities to a SIEM, post when aggregation ends). Request-response triggers wait for an answer that changes what ISC does (an external check before an access request is approved). Subscribers can be an HTTP endpoint or a workflow.","Choosing fire-and-forget when ISC needs an answer back."],
+["1.7","Tenant authentication options","Users can sign in with SailPoint-managed credentials, with pass-through authentication against a source such as AD (through the VA), or with SSO from a SAML identity provider. MFA can be added on top.","Mixing up pass-through (password checked against a source) with SSO (the IdP authenticates and sends an assertion)."],
+["1.8","Workflow components","A workflow has one trigger (event, scheduled or external/manual), then actions that do work (Send Email, Manage Access, HTTP Request…) and operators that branch or compare (Compare Strings…). Test with sample input, enable, then check execution history to troubleshoot.","Calling an operator an action, or assuming a workflow can have several triggers."],
+["1.9","Backup and restore of configuration","SP-Config (Configuration Hub in the UI) exports and imports configuration objects such as sources, identity profiles, transforms, roles and access profiles as JSON. Use it for backups and for moving tested config from sandbox to production.","Expecting it to back up identity or account data. It moves configuration, not your population."],
+["2.1","What a virtual appliance is","A VA is a SailPoint-supplied VM you run in your own network. It runs connectors for systems the cloud can't reach directly (AD, databases, on-prem apps) and talks to SailPoint over outbound HTTPS only. VAs are grouped in clusters (two or more recommended); SaaS connectors don't need one. SailPoint updates VAs automatically.","Opening inbound firewall ports, or thinking every source needs a VA."],
+["2.2","Monitoring appliance health","The Virtual Appliances admin page shows each cluster and each VA's status. An unhealthy or disconnected VA means its sources can't aggregate or provision. A cluster keeps working while at least one VA in it is healthy.","Assuming a cluster with one dead VA is fully down, or that a cluster with all VAs down still works."],
+["2.3","Basic appliance troubleshooting","Check in this order: VA status, outbound network/proxy/DNS from the VA, reachability from the VA to the target system, connector credentials, then logs (ccg.log is the connector log). Raise log levels only for the test, then set them back. Use Test Connection on the source to confirm a fix.","Jumping to role or identity settings when the real problem is network or VA health."],
+["3.1","Identity profiles","An identity profile turns accounts on one authoritative source into identities. It holds the attribute mappings and lifecycle states for that population. Profile priority decides which profile wins if a person shows up in more than one. Preview before saving, then process identities to apply changes.","Thinking one profile can have several authoritative sources, or that saving a mapping updates everyone instantly."],
+["3.2","Authentication options in identity profiles","This objective is about how identities from a profile sign in to ISC (for example SailPoint-managed login versus pass-through to a source or SSO). The question bank covers it only lightly. Open an identity profile in your tenant and check the training path module for this objective.","Not having looked at it hands-on. Spend 10 minutes on it in your tenant."],
+["3.3","Identity attribute mappings","Each identity attribute gets its value from a source attribute, optionally through a transform. Unmapped attributes simply stay empty. Mappings can read from sources other than the authoritative one. Mark custom attributes searchable if people need to query them.","The statement that every attribute must be mapped even when no data exists. False."],
+["3.4","Mapping configuration options","Options: direct source attribute, or a transform. Know the common transforms: firstValid (first non-empty), lookup (table with default), concat, conditional (eq → positive/negative), dateCompare, dateFormat, dateMath, accountAttribute, identityAttribute, reference, static (Velocity), substring, split, trim, upper/lower, replace/replaceAll, e164phone. Transforms can nest. Custom ones are managed through the Transforms API.","Picking concat when firstValid is meant, or dateFormat when the question needs a comparison (dateCompare)."],
+["3.5","Lifecycle states and use cases","Lifecycle states model where a person is in the joiner-mover-leaver journey, for example prehire, active, inactive/leaver. They're defined per identity profile, each with a display name and a technical name.","Defining lifecycle states on a source or in a campaign. They live in the identity profile."],
+["3.6","Provisioning options in a lifecycle state","When an identity enters a state, ISC can enable or disable accounts on chosen sources, assign access profiles (birthright access) and send email notifications.","Forgetting that a leaver disable needs the source connector to support enable/disable."],
+["3.7","Purpose of cloudLifecycleState","cloudLifecycleState holds the identity's current state. Its mapping (often dateCompare or lookup on HR data) must output the exact technical name of a state, or that state's actions won't apply.","A value that doesn't exactly match a technical name, such as 'Active' versus 'active'."],
+["4.1","How provisioning is triggered","Provisioning runs after approved access requests, role or access profile assignment (including criteria-based roles), lifecycle state changes, certification revocations after sign-off, attribute sync, and workflow actions.","Thinking a certification revoke removes access before sign-off."],
+["4.2","Components of source provisioning","A connector that supports the operation, an account schema, a create profile (attribute values and unique ID generators for new accounts), entitlement types, enable/disable/delete support, and attribute sync for keeping account attributes in line with identity attributes.","Mixing up the create profile (new accounts) with correlation (linking existing accounts)."],
+["4.3","Provisioning channels","Direct connector: ISC changes the target automatically. Manual work items: a person completes the change for disconnected sources. Service desk integration: ISC opens tickets (for example in ServiceNow) and tracks them.","Choosing direct connector for a source that has no connector."],
+["4.4","Connector logging and log levels","Raise the connector log level (for example to DEBUG) for the VA cluster or connector only while reproducing a problem, then return it to normal. Read the detail in ccg.log on the VA.","Leaving debug on permanently. It's noisy and can expose sensitive data."],
+["4.5","What to search when provisioning fails","Start with account activities for the identity (status and error text), then events, the identity's accounts on the source, the source's health, and VA logs.","Starting with roles or campaigns instead of account activity."],
+["5.1","User levels","User levels grant admin capabilities in ISC: Admin (everything), Helpdesk (support tasks, not configuration), Source admin and Source sub-admin (scoped by governance group), Role admin, Cert admin, Report admin. Everyone else is a standard user.","Confusing user levels (what you can do in ISC) with entitlements (what you can do in target apps)."],
+["5.2","Entitlement basics","Entitlements are permissions or groups on a source, loaded by entitlement aggregation. They can carry an owner, description, requestable flag and privileged flag.","Thinking entitlements arrive through account aggregation alone."],
+["5.3","Types of access","Entitlement (one permission) → access profile (entitlements from ONE source) → role (access profiles and entitlements across MANY sources). Each can be requestable; roles can also be assigned automatically.","An access profile spanning two sources. Not allowed; that's a role."],
+["5.4","Automated role assignment","Role membership criteria use identity attributes, account attributes or entitlements (or an identity list). Assignment happens during identity processing, which then provisions the role's access.","Expecting a role to appear immediately after editing criteria, before identities are processed."],
+["5.5","Troubleshooting access management","If a role or access is missing, check: the identity's attribute values, whether it's been processed since the change, the criteria logic, whether the user already has an account (or can get one through the create profile), and account activity for provisioning errors.","Deleting and re-creating roles instead of checking data and processing."],
+["6.1","Access request basics","Request (Request Center, for self or others if allowed) → approvals → provisioning → completion and notifications. Only requestable items appear.","Thinking provisioning starts before approvals are done."],
+["6.2","Work reassignment","Users can forward their approvals and certification work to a delegate, for example while on leave. Reviewers can also reassign individual campaign items.","Disabling the absent person's identity instead of reassigning their work."],
+["6.3","Approval flow","Approvals can chain in sequence: manager, owner, source owner, app owner or governance group. A rejection at any level ends the request. Governance groups let any member act.","Believing later approvers still see a request after someone rejects it."],
+["6.4","Certification lifecycle","Create → staged (check it) → activate → reviewers approve/revoke/reassign → sign off → remediation removes revoked access → complete. Campaigns can recur.","Thinking revocations act before sign-off."],
+["6.5","Certification types","Manager (managers review their reports), Search (scope from a query), Source owner (owners review their source), Role composition (review role contents and criteria, not members).","Using role composition to review who has a role."],
+["6.6","Policy types","Separation of duties (SOD) policies define access that shouldn't be held together; each has a violation owner. Violations can be caught when access is requested (preventive) or found in existing access (detective).","Calling a password policy or lifecycle state a governance policy type."],
+["7.1","Aggregation types","Account aggregation and entitlement aggregation are separate. Full aggregation reads everything; delta reads changes where the connector supports it. Both can be run manually or scheduled.","Assuming account aggregation also loads group details."],
+["7.2","Getting account and entitlement data","Connected sources read data through the connector (via VA or cloud). Delimited File sources need CSV uploads. The account schema defines which attributes come in, including the account ID (native identity) and account name.","Changing the schema and expecting values before the next aggregation."],
+["7.3","Uncorrelated accounts","Accounts that match no identity during correlation are uncorrelated. Fix the correlation configuration (account attribute ↔ identity attribute), re-aggregate, or correlate individual accounts manually.","Expecting non-authoritative accounts to create identities."],
+["7.4","Account deletion and aggregation","If an account is deleted in the target, the next full aggregation removes it from ISC. If it still exists in the target, it comes back at the next aggregation.","Deleting an account only in ISC and expecting it to stay gone."],
+["7.5","Generic connector types","Delimited File (CSV), JDBC (databases), Web Services (REST/SOAP apps), SCIM 2.0 (SCIM-compliant apps), LDAP. Pick by how the app exposes users.","Picking a vendor-specific connector when the question describes a custom app."],
+["7.6","Searching for source errors","Check the source's status and aggregation history, search events for that source, review account activities for provisioning errors, and read VA logs for VA-based sources.","Looking only in the identity profile."],
+["7.7","Purpose of a source","A source connects ISC to a system holding accounts and/or entitlements so ISC can read (aggregate) and, where supported, write (provision). Authoritative sources also create identities.","Treating every source as authoritative."],
+["8.1","What IGA is","Identity governance and administration answers who has access, whether they should, and how you prove it: lifecycle automation, access requests, certifications, policies and audit.","Confusing IGA with access management (login, SSO, MFA)."],
+["8.2","Compliance","Regulations such as SOX (financial reporting), HIPAA (health data), GDPR (personal data) and PCI DSS (card data) require controlled, reviewed access. Certifications, SOD policies and audit events provide the evidence.","Mapping the wrong regulation to the wrong industry."],
+["8.3","Authentication vs authorization","Authentication proves who you are. Authorization decides what you may do. Authentication always comes first.","Swapping the two definitions."],
+["8.4","Federation","Federation lets an identity provider vouch for users to service providers in other domains, enabling SSO. SAML (IdP issues signed assertions) and OpenID Connect (built on OAuth 2.0) are the main standards.","Saying the service provider issues the SAML assertion."],
+["8.5","Authentication methods","Factors: knowledge (password, PIN), possession (phone app, hardware key), inherence (fingerprint, face). MFA needs factors from different categories.","Counting password + security question as MFA. Both are knowledge."]
+];
+const KEY='iscp2';let S;try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
+S.h=S.h||{};S.custom=S.custom||[];S.flag=S.flag||{};S.sims=S.sims||[];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const mk=(r,id,ob)=>({id,d:r[0],yn:r[1]==='Y',q:r[2],o:r[1]==='Y'?null:r[3],a:r[1]==='Y'?r[3]:0,e:r[4]||'',ob:ob||'',hard:!!ob});
+const all=()=>[...Q.map((r,i)=>mk(r,'b'+i)),...H.map((r,i)=>mk([+r[0].split('.')[0],r[1],r[2],r[3],r[4]],'h'+i,r[0])),...S.custom.map((r,i)=>mk(r,'c'+i))];
+const W={1:14,2:5,3:11,4:8,5:8,6:9,7:11,8:8};
+const EXAM=new Date('2026-12-19T11:31:00+05:30');
+const PLAN=[
+['2026-12-14','Mon','Identity & lifecycle + Sources',[3,7],['Study guide: read 3.1–3.7 and 7.1–7.7, tick each one you can explain','Today\'s session until domains 3 and 7 are 80%+ mastered','Hard scenarios for objectives 3.x and 7.x until all correct','9:30 PM: coaching round with Claude in chat']],
+['2026-12-15','Tue','Platform + Virtual appliances',[1,2],['Study guide: read 1.1–1.9 and 2.1–2.3','Today\'s session until domains 1 and 2 are 80%+ mastered','In your tenant: run one search with @accounts(...), look at a workflow\'s execution history and the VA page','9:30 PM: coaching round with Claude in chat']],
+['2026-12-16','Wed','Provisioning + Access management',[4,5],['Study guide: read 4.1–4.5 and 5.1–5.5','Today\'s session until domains 4 and 5 are 80%+ mastered','In your tenant: open a source\'s create profile and one identity\'s account activity','9:30 PM: coaching round with Claude in chat']],
+['2026-12-17','Thu','Governance + General IAM, then Simulation 1',[6,8],['Study guide: read 6.1–6.6 and 8.1–8.5','Today\'s session until domains 6 and 8 are 80%+ mastered','Simulation 1: 74 questions, 120 minutes, one sitting','9:30 PM: go through the simulation result with Claude']],
+['2026-12-18','Fri','Weak spots, then Simulation 2',[1,2,3,4,5,6,7,8],['Weak spots until the count is zero','Simulation 2: aim for 85%+','In your tenant: check objective 3.2 (authentication options in identity profiles)','9:30 PM: final check with Claude, then sleep early']],
+['2026-12-19','Sat','Exam day',[1,2,3,4,5,6,7,8],['Today\'s session as a 20-minute warm-up only, no new topics','Log in early, run the proctoring system check, have your ID ready','Exam at 11:31 AM. One option at a time: read the whole prompt before every Yes/No']]
+];
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const curPlan=()=>{const t=today();return PLAN.find(p=>p[0]===t)||PLAN.find(p=>p[0]>t)||PLAN[PLAN.length-1]};
+function planHTML(){S.pl=S.pl||{};const t=today(),c=curPlan(),left=EXAM-Date.now();const dd=Math.max(0,Math.floor(left/864e5)),hh=Math.max(0,Math.floor(left%864e5/36e5));
+return`<div class="plan"><p class="note">Exam: Saturday 19 Dec, 11:31 AM · ${left>0?`${dd} days ${hh} hours left`:'today'}</p><h2>${c[0]===t?'Today':'Next'}: ${esc(c[1])} · ${esc(c[2])}</h2>${c[4].map((x,i)=>{const k=c[0]+'_'+i;return`<label class="tk"><input type="checkbox" data-k="${k}" ${S.pl[k]?'checked':''}><span>${esc(x)}</span></label>`}).join('')}<div class="nav"><button class="main" id="todayBtn">Start today's session (${c[1]==='Sat'?20:40} questions)</button></div><details><summary>Full plan to exam day</summary>${PLAN.map(p=>`<p><b>${esc(p[1])} ${+p[0].slice(8)} Dec:</b> ${esc(p[2])}</p>`).join('')}</details></div>`}
+const mast=x=>(S.h[x.id]?.s||0)>=2;
+const app=document.getElementById('app');let run=null,tick=null;
+function dom(){const A=all(),by=D.map(()=>({n:0,m:0,t:0}));A.forEach(x=>{const b=by[x.d-1];if(!b)return;b.n++;if(mast(x))b.m++;if(S.h[x.id])b.t++});return{A,by}}
+function readiness(){const{A,by}=dom();const minDom=Math.min(...by.map(b=>b.n?b.m/b.n:1));const last=S.sims.slice(-2);const simOK=last.length===2&&last.every(s=>s>=85);
+const overall=Math.round(A.filter(mast).length/A.length*100);const HA=A.filter(x=>x.hard),hm=HA.length?HA.filter(mast).length/HA.length:1;let v='no',t='Not ready yet',s='Master every domain (80%+), master 80%+ of the hard scenarios, and score 85%+ on two simulations in a row.';
+if(minDom>=.8&&hm>=.8&&simOK){v='go';t='Ready to book';s='Every domain and the hard scenarios are mastered, and your last two simulations were 85%+.'}else if(minDom>=.6||overall>=60){v='mid';t='Getting close';s=`Weakest domain: ${Math.round(minDom*100)}% mastered. Last simulations: ${last.length?last.join('%, ')+'%':'none yet'}.`}
+return{overall,v,t,s,by}}
+function home(){clearInterval(tick);run=null;const R=readiness();const A=all();const weak=A.filter(x=>S.h[x.id]&&!mast(x)).length;const fresh=A.filter(x=>!S.h[x.id]).length;
+app.innerHTML=planHTML()+`<div class="verdict ${R.v}"><div class="big">${R.overall}%</div><div><h3>${R.t}</h3><p class="note" style="margin:4px 0 0">${esc(R.s)} A question counts as mastered after 2 correct answers in a row.</p></div></div>
+<div class="grid"><button class="mode p" data-m="learn"><b>Study guide</b><span>All 47 official objectives: what to know and the exam trap for each. Start here.</span></button><button class="mode" data-m="study"><b>Daily drill</b><span>20 questions: your weak ones first, then new ones. DOMC format with explanations.</span></button><button class="mode" data-m="sim"><b>Exam simulation</b><span>74 questions, 120 minutes, DOMC, no going back, no flags. Like the real thing.</span></button><button class="mode" data-m="hard"><b>Hard scenarios (${A.filter(x=>x.hard&&mast(x)).length}/${A.filter(x=>x.hard).length} mastered)</b><span>Exam-style situations with close options, covering all 47 objectives</span></button><button class="mode" data-m="weak"><b>Weak spots (${weak})</b><span>Everything you've missed and not yet mastered</span></button><button class="mode" data-m="flag"><b>Flagged (${Object.keys(S.flag).length})</b><span>Questions you marked while drilling</span></button></div>
+<h2>Mastery by exam domain</h2><p class="note">Bright = mastered, faint = seen. Tap a domain to drill only that one.</p>
+${D.map((d,i)=>{const b=R.by[i];return`<div class="row"><button data-d="${i+1}">${esc(d)}</button><div class="trk"><i style="width:${b.n?b.m/b.n*100:0}%"></i><u style="width:${b.n?(b.t-b.m)/b.n*100:0}%"></u></div><span>${b.m}/${b.n}</span></div>`}).join('')}
+<p class="note">${A.length} questions · ${fresh} not yet seen · simulations taken: ${S.sims.length}${S.sims.length?' (last: '+S.sims.slice(-3).join('%, ')+'%)':''}</p>
+<h2>How the real exam works</h2><p class="note">Up to 74 DOMC questions in up to 120 minutes, online and proctored. For each question you see the options one at a time and answer Yes (correct) or No (incorrect). You can't change answers or flag questions, and the exam can end early once your result is decided. SailPoint doesn't publish a pass mark, so this engine asks for 85%+. SailPoint doesn't publish domain weightings either, so simulations spread the 74 questions by how many objectives each domain has.</p>
+<p class="note">Not covered well yet: objective 3.2 (authentication options in identity profiles). Check it in the training path or your tenant.</p>
+<h2>Add your own questions</h2><p class="note">One per line, separated by |. Domain is 1–8. Yes/No: <code>3|Y|Statement|Yes|Why</code>. Multiple choice: <code>7|M|Question|Right;Wrong 1;Wrong 2;Wrong 3|Why</code> (right answer first).</p>
+<textarea id="imp" placeholder="3|Y|cloudLifecycleState holds the lifecycle state's technical name.|Yes|It must match exactly."></textarea>
+<div class="nav"><button id="impBtn" class="main">Add questions</button><button id="clrC">Remove my questions (${S.custom.length})</button><button id="rst">Reset all progress</button></div><p class="note" id="msg"></p>
+<p class="note">All built-in questions are original practice items written from SailPoint's published exam domains and public product concepts. They are not real exam questions.</p>`;
+app.querySelectorAll('.mode').forEach(b=>b.onclick=()=>start(b.dataset.m));
+app.querySelectorAll('[data-k]').forEach(b=>b.onchange=()=>{b.checked?S.pl[b.dataset.k]=1:delete S.pl[b.dataset.k];save()});
+document.getElementById('todayBtn').onclick=()=>{const c=curPlan();start('plan',c)};
+app.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>start('dom',+b.dataset.d));
+document.getElementById('impBtn').onclick=imp;
+document.getElementById('clrC').onclick=()=>{S.custom=[];save();home()};
+document.getElementById('rst').onclick=e=>{if(e.target.dataset.c){S.h={};S.flag={};S.sims=[];save();home()}else{e.target.dataset.c=1;e.target.textContent='Tap again to confirm reset'}}}
+function imp(){const L=document.getElementById('imp').value.split('\n').map(l=>l.trim()).filter(Boolean);let n=0,bad=0;
+L.forEach(l=>{const p=l.split('|').map(x=>x.trim());const d=+p[0];if(p.length<4||!(d>=1&&d<=8)){bad++;return}
+if(/^y/i.test(p[1])){if(!/^(yes|no)$/i.test(p[3])){bad++;return}S.custom.push([d,'Y',p[2],/^yes$/i.test(p[3])?0:1,p[4]||'']);n++}
+else{const o=p[3].split(';').map(x=>x.trim()).filter(Boolean);if(o.length<2){bad++;return}S.custom.push([d,'M',p[2],o,p[4]||'']);n++}});
+save();home();document.getElementById('msg').textContent=`Added ${n} question(s)${bad?`, skipped ${bad} badly formatted line(s)`:''}.`}
+function learn(){clearInterval(tick);run=null;S.read=S.read||{};
+app.innerHTML=`<h2 style="margin-top:8px">Study guide</h2><p class="note">Read a domain, tick each objective once you could explain it to a colleague, then drill that domain. ${Object.keys(S.read).length}/${LS.length} objectives ticked.</p>
+${D.map((d,i)=>`<h2>${esc(d)}</h2>${LS.filter(l=>l[0].startsWith((i+1)+'.')).map(l=>`<div class="q"><h3>${l[0]} ${esc(l[1])}</h3><p>${esc(l[2])}</p><p><b class="r">Exam trap:</b> ${esc(l[3])}</p><div class="nav"><button data-r="${l[0]}" class="${S.read[l[0]]?'flag':''}">${S.read[l[0]]?'✓ I can explain this':'Mark as understood'}</button>${H.some(h=>h[0]===l[0])?`<button data-ob="${l[0]}">Practise ${l[0]} (${H.filter(h=>h[0]===l[0]).length} scenarios)</button>`:''}</div></div>`).join('')}<div class="nav"><button class="main" data-dd="${i+1}">Drill ${esc(d)}</button></div>`).join('')}`;
+app.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const k=b.dataset.r;S.read[k]?delete S.read[k]:S.read[k]=1;save();b.className=S.read[k]?'flag':'';b.textContent=S.read[k]?'✓ I can explain this':'Mark as understood'});
+app.querySelectorAll('[data-dd]').forEach(b=>b.onclick=()=>start('dom',+b.dataset.dd));
+app.querySelectorAll('[data-ob]').forEach(b=>b.onclick=()=>start('obj',b.dataset.ob));window.scrollTo({top:0})}
+function start(m,d){if(m==='learn')return learn();const A=all();let L;
+if(m==='study'){const weak=shuf(A.filter(x=>S.h[x.id]&&!mast(x)));const nh=shuf(A.filter(x=>!S.h[x.id]&&x.hard));const nw=shuf(A.filter(x=>!S.h[x.id]&&!x.hard));const rev=shuf(A.filter(mast));L=weak.concat(nh,nw,rev).slice(0,20)}
+else if(m==='dom')L=shuf(A.filter(x=>x.d===d)).sort((a,b)=>mast(a)-mast(b));
+else if(m==='obj')L=shuf(A.filter(x=>x.ob===d));
+else if(m==='plan'){const P=A.filter(x=>d[3].includes(x.d));const weak=shuf(P.filter(x=>S.h[x.id]&&!mast(x)));const nh=shuf(P.filter(x=>!S.h[x.id]&&x.hard));const nw=shuf(P.filter(x=>!S.h[x.id]&&!x.hard));const rev=shuf(P.filter(mast));L=weak.concat(nh,nw,rev).slice(0,d[1]==='Sat'?20:40)}
+else if(m==='hard')L=shuf(A.filter(x=>x.hard)).sort((a,b)=>mast(a)-mast(b));
+else if(m==='sim'){let p=[];for(const k in W)p=p.concat(shuf(A.filter(x=>x.d===+k)).slice(0,W[k]));const ids=new Set(p.map(x=>x.id));p=p.concat(shuf(A.filter(x=>!ids.has(x.id))).slice(0,74-p.length));L=shuf(p)}
+else if(m==='weak')L=shuf(A.filter(x=>S.h[x.id]&&!mast(x)));
+else L=shuf(A.filter(x=>S.flag[x.id]));
+if(!L.length){const p=document.createElement('p');p.className='note';p.style.color='var(--yel)';p.textContent='Nothing here yet. Start with the daily drill.';app.prepend(p);return}
+run={m,L:L.map(x=>({...x,ord:x.yn?null:shuf(x.o.map((_,i)=>i))})),i:0,k:0,res:[],shown:[],end:m==='sim'?Date.now()+120*60e3:0};
+if(run.end)tick=setInterval(()=>{const el=document.getElementById('tm');const left=run.end-Date.now();if(left<=0)return finish();if(el)el.textContent=fmt(left)},1000);
+show()}
+const fmt=ms=>{const s=Math.max(0,ms/1000|0);return`${s/60|0}:${String(s%60).padStart(2,'0')}`};
+function show(){const r=run,x=r.L[r.i],sim=r.m==='sim',done=r.res[r.i]!==undefined;
+const opt=x.yn?x.q:x.o[x.ord[r.k]];
+const prev=(r.shown[r.i]||[]).map(oi=>`<div class="seen">${esc(x.o[oi])}</div>`).join('');
+let body;
+if(!done)body=`${x.yn?'<h3>Is this statement correct?</h3>':`<h3>${esc(x.q)}</h3>${prev}<p class="note">Is this option correct?</p>`}<div class="stmt">${esc(opt)}</div><div class="yn"><button class="yes" data-v="1">Yes</button><button class="no" data-v="0">No</button></div>`;
+else{const ok=r.res[r.i];body=`<h3>${esc(x.yn?'Is this statement correct?':x.q)}</h3>${x.yn?`<div class="stmt">${esc(x.q)}</div>`:''}
+<div class="exp"><b class="${ok?'g':'r'}">${ok?'Correct.':'Incorrect.'}</b> ${x.yn?`The statement is <b>${x.a===0?'correct':'incorrect'}</b>. `:''}${esc(x.e)}</div>
+${x.yn?'':`<ul class="list">${x.o.map((o,i)=>`<li class="${i===0?'ok':''}">${i===0?'✓ ':'✗ '}${esc(o)}</li>`).join('')}</ul>`}`}
+app.innerHTML=`<div class="qhead"><span>${esc(D[x.d-1]||'')}${x.hard?' · Scenario '+esc(x.ob):''} · ${r.i+1} of ${r.L.length}</span>${sim?`<span class="timer" id="tm">${fmt(r.end-Date.now())}</span>`:''}</div><div class="prog"><i style="width:${(r.i+(done?1:0))/r.L.length*100}%"></i></div>
+<div class="q">${body}<div class="nav">${done?`<button id="next" class="main">${r.i<r.L.length-1?'Next question':'See results'}</button><button id="flg" class="${S.flag[x.id]?'flag':''}">${S.flag[x.id]?'Flagged':'Flag for review'}</button>`:''}<button id="quit">${sim?'Submit exam now':'End session'}</button></div></div>`;
+app.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>ans(b.dataset.v==='1'));
+const on=(id,f)=>{const e=document.getElementById(id);if(e)e.onclick=f};
+on('next',()=>{r.i++;r.k=0;r.i<r.L.length?show():finish()});on('quit',finish);
+on('flg',()=>{S.flag[x.id]?delete S.flag[x.id]:S.flag[x.id]=1;save();show()});
+window.scrollTo({top:0})}
+function ans(yes){const r=run,x=r.L[r.i];let ok=null;
+if(x.yn)ok=(yes===(x.a===0));
+else{const oi=x.ord[r.k],right=oi===0;if(yes)ok=right;else if(right)ok=false;else{(r.shown[r.i]=r.shown[r.i]||[]).push(oi);r.k++;if(r.k>=x.ord.length)ok=false}}
+if(ok===null)return show();
+r.res[r.i]=ok;if(r.m!=='sim')rec(x,ok);
+if(r.m==='sim'){r.i++;r.k=0;return r.i<r.L.length?show():finish()}
+show()}
+function rec(x,ok){const h=S.h[x.id]||{n:0,r:0,s:0};h.n++;if(ok){h.r++;h.s++}else h.s=0;S.h[x.id]=h;save()}
+function finish(){clearInterval(tick);const r=run;if(!r)return home();
+const sim=r.m==='sim';if(sim)r.L.forEach((x,i)=>{if(r.res[i]!==undefined)rec(x,r.res[i])});
+const idx=r.L.map((_,i)=>i).filter(i=>sim||r.res[i]!==undefined);const tot=sim?r.L.length:idx.length;const ok=idx.filter(i=>r.res[i]).length;const pct=tot?Math.round(ok/tot*100):0;
+if(sim){S.sims.push(pct);save()}
+const by={};idx.forEach(i=>{const d=r.L[i].d;by[d]=by[d]||[0,0];by[d][1]++;if(r.res[i])by[d][0]++});
+const miss=idx.filter(i=>!r.res[i]);
+app.innerHTML=`<p class="note">${sim?'Exam simulation':'Session'} result</p><div style="font:800 clamp(52px,11vw,84px) 'Red Hat Display';line-height:1;color:${pct>=85?'var(--teal)':pct>=70?'var(--yel)':'var(--red)'}">${pct}%</div>
+<p>${ok} of ${tot} correct${sim?' (unanswered count as wrong)':''}. ${pct>=85?'On target.':'Target is 85%+. Drill the domains below that are lowest.'}</p>
+${Object.entries(by).sort((a,b)=>a[1][0]/a[1][1]-b[1][0]/b[1][1]).map(([d,v])=>`<div class="row"><span>${esc(D[d-1])}</span><div class="trk"><i style="width:${v[0]/v[1]*100}%"></i></div><span>${v[0]}/${v[1]}</span></div>`).join('')}
+${miss.length?`<h2>Review what you missed</h2>${miss.map(i=>{const x=r.L[i];return`<div class="q"><h3>${esc(x.yn?x.q:x.q)}</h3>${x.yn?`<p>Statement is <b>${x.a===0?'correct':'incorrect'}</b>.</p>`:`<p class="g">Right answer: ${esc(x.o[0])}</p>`}<p class="note">${esc(x.e)}</p></div>`}).join('')}`:''}
+<div class="nav"><button class="main" id="again">Back to home</button></div>`;
+document.getElementById('again').onclick=home;run=null;window.scrollTo({top:0})}
+document.getElementById('homeBtn').onclick=()=>{run?finish():home()};
+home();
+}
+</script>
+</body></html>

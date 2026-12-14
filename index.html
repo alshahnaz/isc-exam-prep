@@ -443,7 +443,7 @@ app.innerHTML=planHTML()+`<div class="verdict ${R.v}"><div class="big">${R.overa
 <h2>Mastery by exam domain</h2><p class="note">Bright = mastered, faint = seen. Tap a domain to drill only that one.</p>
 ${D.map((d,i)=>{const b=R.by[i];return`<div class="row"><button data-d="${i+1}">${esc(d)}</button><div class="trk"><i style="width:${b.n?b.m/b.n*100:0}%"></i><u style="width:${b.n?(b.t-b.m)/b.n*100:0}%"></u></div><span>${b.m}/${b.n}</span></div>`}).join('')}
 <p class="note">${A.length} questions · ${fresh} not yet seen · simulations taken: ${S.sims.length}${S.sims.length?' (last: '+S.sims.slice(-3).join('%, ')+'%)':''}</p>
-<h2>How the real exam works</h2><p class="note">Up to 74 DOMC questions in up to 120 minutes, online and proctored. Practice shows all options by default (switch to exam style on any question); simulations always use the real format. For each question you see the options one at a time and answer Yes (correct) or No (incorrect). You can't change answers or flag questions, and the exam can end early once your result is decided. SailPoint doesn't publish a pass mark, so this engine asks for 85%+. SailPoint doesn't publish domain weightings either, so simulations spread the 74 questions by how many objectives each domain has.</p>
+<h2>How the real exam works</h2><p class="note">Up to 74 DOMC questions in up to 120 minutes, online and proctored. Everything here uses the real exam format. For each question you see the options one at a time and answer Yes (correct) or No (incorrect). You can't change answers or flag questions, and the exam can end early once your result is decided. SailPoint doesn't publish a pass mark, so this engine asks for 85%+. SailPoint doesn't publish domain weightings either, so simulations spread the 74 questions by how many objectives each domain has.</p>
 <p class="note">Not covered well yet: objective 3.2 (authentication options in identity profiles). Check it in the training path or your tenant.</p>
 <h2>Add your own questions</h2><p class="note">One per line, separated by |. Domain is 1–8. Yes/No: <code>3|Y|Statement|Yes|Why</code>. Multiple choice: <code>7|M|Question|Right;Wrong 1;Wrong 2;Wrong 3|Why</code> (right answer first).</p>
 <textarea id="imp" placeholder="3|Y|cloudLifecycleState holds the lifecycle state's technical name.|Yes|It must match exactly."></textarea>
@@ -482,7 +482,7 @@ if(run.end)tick=setInterval(()=>{const el=document.getElementById('tm');const le
 show()}
 const fmt=ms=>{const s=Math.max(0,ms/1000|0);return`${s/60|0}:${String(s%60).padStart(2,'0')}`};
 function show(){const r=run,x=r.L[r.i],sim=r.m==='sim',done=r.res[r.i]!==undefined;
-const allOpt=!sim&&!x.yn&&S.style!=='domc';const opt=x.yn?x.q:x.o[x.ord[r.k]];r.pick=r.pick||{};
+const allOpt=!sim&&!x.yn&&S.style==='all';const opt=x.yn?x.q:x.o[x.ord[r.k]];r.pick=r.pick||{};
 const prev=(r.shown[r.i]||[]).map(oi=>`<div class="seen">${esc(x.o[oi])}</div>`).join('');
 let body;
 if(!done&&allOpt)body=`<h3>${esc(x.q)}</h3><div class="opts">${x.ord.map((oi,k)=>`<button class="opt" data-p="${oi}"><span class="k">${'ABCD'[k]}</span><span>${esc(x.o[oi])}</span></button>`).join('')}</div>`;
@@ -494,7 +494,7 @@ app.innerHTML=`<div class="qhead"><span>${esc(D[x.d-1]||'')}${x.hard?' · Scenar
 <div class="q">${body}<div class="nav">${done?`<button id="next" class="main">${r.i<r.L.length-1?'Next question':'See results'}</button><button id="flg" class="${S.flag[x.id]?'flag':''}">${S.flag[x.id]?'Flagged':'Flag for review'}</button>`:''}${!sim&&!x.yn&&!done?`<button id="sty">${allOpt?'Exam style: one at a time':'Show all options'}</button>`:''}<button id="quit">${sim?'Submit exam now':'End session'}</button></div></div>`;
 app.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>ans(b.dataset.v==='1'));
 app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const oi=+b.dataset.p,ok=oi===0;r.pick[r.i]=oi;r.res[r.i]=ok;rec(x,ok);show()});
-const st=document.getElementById('sty');if(st)st.onclick=()=>{S.style=S.style==='domc'?'all':'domc';save();r.k=0;r.shown[r.i]=[];show()};
+const st=document.getElementById('sty');if(st)st.onclick=()=>{S.style=S.style==='all'?'domc':'all';save();r.k=0;r.shown[r.i]=[];show()};
 const on=(id,f)=>{const e=document.getElementById(id);if(e)e.onclick=f};
 on('next',()=>{r.i++;r.k=0;r.i<r.L.length?show():finish()});on('quit',finish);
 on('flg',()=>{S.flag[x.id]?delete S.flag[x.id]:S.flag[x.id]=1;save();show()});

@@ -9,3 +9,5 @@ Personal practice engine for the SailPoint Identity Security Administrator exam.
 Open `index.html` via GitHub Pages. Progress is saved in each browser separately.
 
 All questions are original practice items, not real exam content.
+
+- `video-lessons/` has 8 narrated lessons, one per exam topic, each with a quick check. Open `video-lessons/index.html` via GitHub Pages.

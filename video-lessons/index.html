@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SailPoint ISC Administrator: video lessons</title>
+<meta name="claude:search" content="A study page with eight short narrated video-style lessons, one per topic of the SailPoint Identity Security Administrator exam blueprint. Press play to hear and see each lesson scene by scene, then answer a quick check question. Dark theme, works like a flashcard course or lesson player.">
+<style>
+:root{--bg:#0b1220;--card:#121c31;--ink:#e8eefc;--mute:#93a3c4;--acc:#4cc9f0;--acc2:#f7b955;--ok:#3ddc97;--bad:#ff6b6b;--line:#223255}
+@media (prefers-color-scheme:light){:root{--bg:#f3f6fc;--card:#fff;--ink:#14213d;--mute:#52627f;--acc:#0a7fb0;--acc2:#b36b00;--ok:#0f9d63;--bad:#d63a3a;--line:#d5deef}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding:20px 16px 8px;max-width:920px;margin:0 auto}
+h1{font-size:22px;margin:0 0 4px}
+.sub{color:var(--mute);font-size:14px;margin:0}
+.wrap{max-width:920px;margin:0 auto;padding:8px 16px 40px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:8px 0 12px;scroll-snap-type:x mandatory}
+.tab{flex:0 0 auto;scroll-snap-align:start;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer;white-space:nowrap}
+.tab[aria-selected=true]{background:var(--acc);color:#04121f;border-color:var(--acc);font-weight:600}
+.tab .d{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-left:6px}
+</style>
+<header>
+<h1>SailPoint ISC Administrator: video lessons</h1>
+<p class="sub">8 topics from the exam blueprint. Press Play: each lesson narrates scene by scene, then ends with a quick check.</p>
+</header>
+<div class="wrap">
+<div class="tabs" id="tabs" role="tablist"></div>
+
+<style>
+.stage{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.screen{min-height:300px;padding:22px 20px 14px;position:relative}
+.kicker{color:var(--acc2);font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+.screen h2{font-size:24px;margin:6px 0 12px;animation:in .5s both}
+.screen ul{list-style:none;padding:0;margin:0}
+.screen li{padding:8px 12px;margin:6px 0;border-left:3px solid var(--acc);background:rgba(76,201,240,.08);border-radius:6px;animation:in .5s both}
+.screen li b{color:var(--acc)}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.cap{border-top:1px solid var(--line);padding:10px 20px;color:var(--mute);font-size:14px;min-height:62px}
+.bar{height:4px;background:var(--line)}
+.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .4s}
+.ctl{display:flex;gap:8px;align-items:center;padding:10px 12px;flex-wrap:wrap;border-top:1px solid var(--line)}
+.btn{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:8px 14px;font-size:15px;cursor:pointer}
+.btn.p{background:var(--acc);color:#04121f;border-color:var(--acc);font-weight:700;min-width:92px}
+.ctl .sp{flex:1}
+.ctl select{background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px}
+.cnt{color:var(--mute);font-size:13px}
+.quiz{padding:20px}
+.quiz h3{margin:0 0 10px;font-size:18px}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:transparent;color:var(--ink);padding:10px 12px;border-radius:10px;margin:8px 0;font-size:15px;cursor:pointer}
+.opt.ok{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.opt.bad{border-color:var(--bad);background:rgba(255,107,107,.12)}
+.why{color:var(--mute);font-size:14px;margin:6px 0 10px}
+.note{color:var(--mute);font-size:13px;margin-top:14px}
+</style>
+<div class="stage" id="stage">
+  <div class="bar"><i id="prog"></i></div>
+  <div class="screen" id="screen"></div>
+  <div class="cap" id="cap"></div>
+  <div class="ctl">
+    <button class="btn" id="prev" aria-label="Previous scene">&#9664;</button>
+    <button class="btn p" id="play">&#9654; Play</button>
+    <button class="btn" id="next" aria-label="Next scene">&#9654;&#9654;</button>
+    <span class="cnt" id="cnt"></span>
+    <span class="sp"></span>
+    <select id="rate" aria-label="Narration speed"><option value="0.9">0.9x</option><option value="1" selected>1x</option><option value="1.2">1.2x</option><option value="1.5">1.5x</option></select>
+  </div>
+</div>
+<p class="note">Narration uses your browser's built-in voice and needs a tap on Play. Captions show the same text if sound is off. Always cross-check details with the official Identity Security Administrator Exam Prep Guide on the SailPoint Community site.</p>
+</div>
+
+<script>
+var L=[
+{t:"1. Platform",s:[
+{h:"What the Platform topic covers",p:["Search queries and reports","REST API authentication","Monitoring provisioning","Security administration","Event triggers and workflows","Tenant authentication, backup and restore"],say:"Platform is a wide topic. It covers search and reports, API authentication, monitoring provisioning, security administration, event triggers, tenant authentication options, workflows, and backup and restore."},
+{h:"Search and reports",p:["Search finds <b>identities, access profiles, roles, entitlements, accounts, events, account activities</b>","Queries use attribute:value pairs with AND, OR, NOT and wildcards","Save a search to reuse it or turn it into a report"],say:"Search is your main troubleshooting tool. You can search identities, access, accounts, events and account activities using attribute colon value queries, combined with AND, OR and NOT. Searches can be saved, and used as the basis for reports."},
+{h:"REST API authentication",p:["Create a <b>Personal Access Token</b>: client ID plus secret","Exchange it for an <b>OAuth access token</b> (client credentials)","Send the token as a <b>Bearer</b> header on each call","Expired or wrong token gives 401; missing rights gives 403"],say:"To call the REST API, create a personal access token, which gives a client ID and secret. Exchange those for an OAuth access token using the client credentials grant, then send it as a Bearer token on every call. A 401 means authentication failed, a 403 means you lack the rights."},
+{h:"Security administration",p:["Admin <b>user levels</b> control what a person can do","Org Admin is the highest; others cover Helpdesk, Cert Admin, Report Admin, Source Admin, Role Admin","Give the <b>least privilege</b> that does the job"],say:"Security administration is about user levels. Org Admin is the most powerful. Other levels, such as Helpdesk, Cert Admin, Report Admin, Source Admin and Role Admin, give narrower rights. Always assign the least privilege that does the job."},
+{h:"Event triggers and workflows",p:["<b>Event triggers</b> notify an outside system when something happens, for example an access request","Workflows: a <b>trigger</b>, then <b>actions</b> and <b>operators</b> such as conditions and email","Check the workflow's execution history when it misbehaves"],say:"Event triggers send a notification to an external system when something happens in the tenant. Workflows are built from a trigger followed by actions and operators, like conditions, emails and HTTP requests. When a workflow misbehaves, check its execution history."},
+{h:"Tenant authentication, backup and restore",p:["Login options: <b>direct sign-in</b>, <b>pass-through authentication</b>, and <b>SSO via federation</b>","<b>Export and import (SP-Config)</b> moves configuration as JSON between tenants","Use it to back up and to promote sandbox to production"],say:"Users can sign in directly, through pass-through authentication against a source like Active Directory, or by single sign-on through federation. For backup and restore, use configuration export and import, which moves objects as JSON between tenants, for example from sandbox to production."}],
+q:[{q:"You need to call the ISC REST API from a script. What is the correct sequence?",o:["Send your username and password in every request","Create a personal access token, get an OAuth access token, send it as a Bearer token","Ask a Helpdesk user to approve each call","Use an event trigger to authenticate"],a:1,w:"PAT gives client ID and secret, which you exchange for an OAuth token and send as a Bearer header."}]},
+
+{t:"2. Virtual Appliances",s:[
+{h:"What a virtual appliance is",p:["A <b>VM you host</b> in your network","Lets ISC reach <b>on-premises sources</b> such as Active Directory","Connects <b>outbound</b> to the tenant, so no inbound firewall holes"],say:"A virtual appliance, or VA, is a virtual machine you run inside your own network. It lets the cloud tenant reach on-premises sources like Active Directory. It connects outbound to the tenant, so you do not need to open inbound firewall ports."},
+{h:"Clusters and health",p:["VAs are grouped into a <b>cluster</b> that a source uses","Two or more VAs in a cluster give <b>high availability</b>","Check status in the admin console under Virtual Appliances"],say:"VAs are grouped into clusters, and a source is assigned to a cluster. Having more than one VA in the cluster gives you high availability. You monitor health and status from the Virtual Appliances page in the admin console."},
+{h:"Basic troubleshooting",p:["Cluster unhealthy or no heartbeat: check <b>network, DNS, proxy and time sync</b>","Source test connection fails: is the VA healthy, and can it reach the target?","Look at the VA's <b>logs</b> and the source's error events"],say:"If a cluster looks unhealthy, check network connectivity, DNS, any proxy, and time synchronisation. If a source fails its connection test, first confirm the VA is healthy, then confirm it can reach the target system. Then look at the VA logs and the source error events."}],
+q:[{q:"An aggregation of an on-prem AD source suddenly fails. What do you check first?",o:["Delete and recreate the source","Whether the VA cluster for that source is healthy and can reach the domain controllers","Rebuild every identity profile","Disable lifecycle states"],a:1,w:"On-prem sources depend on the VA, so verify VA health and connectivity first."}]},
+
+{t:"3. Identity and Lifecycle",s:[
+{h:"Identity profiles",p:["An identity profile is tied to an <b>authoritative source</b>","It decides <b>how identities are built</b> from that source","It carries the <b>attribute mappings</b> and <b>lifecycle states</b>"],say:"An identity profile is linked to an authoritative source, usually your HR system. It defines how identities are created from that source, and holds the attribute mappings and lifecycle states."},
+{h:"Attribute mappings",p:["Map a <b>source attribute</b> to an <b>identity attribute</b>","Optionally apply a <b>transform</b> to clean or build the value","After changes, run an <b>identity refresh</b> so identities update"],say:"Attribute mappings copy a value from the source to an identity attribute, optionally passing it through a transform. After you change mappings, run an identity refresh so existing identities pick up the change."},
+{h:"Lifecycle states",p:["Typical: <b>Active, Inactive (short-term), Inactive (long-term), Terminated</b>","Per state, choose to <b>enable, disable or delete</b> accounts on each source","Per state, choose which <b>access profiles</b> are assigned or removed"],say:"Lifecycle states describe where a person is in their journey, such as active, short-term inactive, long-term inactive or terminated. For each state you choose whether accounts on each source are enabled, disabled or deleted, and which access profiles are granted or removed."},
+{h:"The cloud lifecycle state attribute",p:["<b>cloudLifecycleState</b> is the identity attribute that holds the current state","It is <b>calculated</b> from a source attribute value you map to each state","It drives what provisioning happens when it changes"],say:"The cloud lifecycle state attribute holds the identity's current state. It is calculated from a value you map in the identity profile, and when it changes, it triggers the provisioning options you set for the new state."}],
+q:[{q:"An identity's lifecycle state changes to Terminated. What decides which accounts get disabled?",o:["The Terminated state's provisioning options in the identity profile","The user's manager","The certification campaign","The VA cluster"],a:0,w:"Each lifecycle state has its own account and access settings in the identity profile."}]},
+
+{t:"4. Provisioning",s:[
+{h:"What triggers provisioning",p:["An approved <b>access request</b>","A <b>role assignment</b> or removal","A <b>lifecycle state change</b>","A <b>certification revocation</b>","Identity refresh applying role membership"],say:"Provisioning is triggered by an approved access request, a role being assigned or removed, a lifecycle state change, or a certification revocation. Identity refresh can also trigger it when role membership changes."},
+{h:"Source provisioning components",p:["<b>Create profile</b>: how a new account is built","<b>Provisioning policies</b>: which fields are used for each operation","<b>Account schema</b> and <b>entitlement schema</b>: what the source exposes"],say:"On a source, provisioning is controlled by the create profile, which says how a new account is built, by provisioning policies that set the fields for each operation, and by the account and entitlement schemas."},
+{h:"Provisioning channels",p:["Operations: <b>create, update, enable, disable, delete</b>","Each is sent to the source through its connector","Some sources are <b>manual</b>: a work item is created for a person to do it"],say:"Provisioning goes through channels, one per operation: create, update, enable, disable and delete. Each is sent to the source through its connector. Some sources are provisioned manually, which creates a work item for a person."},
+{h:"Troubleshooting provisioning",p:["Search <b>Account Activities</b> for the request and its status","Search <b>Events</b> for provisioning errors","Turn on <b>connector logging</b> when you need detail"],say:"When provisioning fails, search account activities to see the request and its status, search events for the error, and turn on connector logging if you need more detail."}],
+q:[{q:"A new hire's AD account was never created. Where do you look first?",o:["Account Activities and provisioning events for that identity","The certification campaign","Report Admin permissions","The workflow list"],a:0,w:"Account activities and events show whether provisioning was attempted and why it failed."}]},
+
+{t:"5. Access Management",s:[
+{h:"Access types",p:["<b>Entitlement</b>: a permission on a source, such as an AD group","<b>Access profile</b>: a bundle of entitlements from one source","<b>Role</b>: a bundle of access profiles, can span sources"],say:"There are three access building blocks. An entitlement is a permission on a source, like an AD group. An access profile bundles entitlements from a single source. A role bundles access profiles and can span sources."},
+{h:"Entitlement basics",p:["Entitlements come in through <b>entitlement aggregation</b>","Can be marked <b>privileged</b> and given an <b>owner</b>","Requestable or not is set on the access profile or role"],say:"Entitlements arrive through entitlement aggregation. You can mark them as privileged and assign an owner. Whether people can request access is set on the access profile or role."},
+{h:"Automated role assignment",p:["Roles can have <b>membership criteria</b>","Criteria use identity attributes, an identity list, or an identity-attribute match","Members are <b>assigned automatically</b> at identity refresh, no request needed"],say:"A role can have membership criteria, such as an identity attribute equals a value. Matching identities receive the role automatically when identity refresh runs, without needing an access request."},
+{h:"Access user levels and troubleshooting",p:["User levels decide who can <b>create or edit</b> access","Why does someone have access? Check identity access: <b>role, request or direct</b>","Not getting access? Check criteria, refresh status and provisioning events"],say:"User levels decide who can create or edit access items. To troubleshoot, ask why someone has an access item: through a role, a request, or directly on the source. If they should have it but do not, check the role criteria, whether refresh ran, and the provisioning events."}],
+q:[{q:"What is the difference between an access profile and a role?",o:["They are identical","An access profile bundles entitlements from one source; a role bundles access profiles and can span sources","A role is a single entitlement","An access profile can only be used in certifications"],a:1,w:"Entitlements, then access profiles, then roles, each a bundle of the one before."}]},
+
+{t:"6. Supporting Governance",s:[
+{h:"Access request steps",p:["Choose who it is for","Pick items and add to cart","Add a <b>comment</b> if needed, then submit","Approvals run, then provisioning"],say:"To request access, choose who it is for, pick the items and add them to the cart, add a comment if needed and submit. Approvals then run, and when approved, provisioning starts."},
+{h:"Approval flow and work reassignment",p:["Approvers can be <b>manager, source owner, entitlement owner, governance group</b>","Approvals can be <b>reassigned</b> to someone else","Reassigning work also covers certifications"],say:"Approvals can go to the manager, a source owner, an entitlement owner or a governance group. Approvers can reassign work items, such as approvals and certification reviews, to someone else, for example when they are away."},
+{h:"Certification lifecycle",p:["<b>Create</b> the campaign","<b>Active</b>: reviewers approve or revoke","<b>Sign off</b>, then <b>remediation</b> removes revoked access","Campaign completes"],say:"A certification campaign is created, becomes active so reviewers can approve or revoke access, is signed off, and then remediation removes whatever was revoked, after which the campaign completes."},
+{h:"Certification types",p:["<b>Manager</b>: managers review their reports","<b>Source owner</b>: owners review accounts on their source","<b>Search-based</b> and <b>role composition</b> campaigns","<b>Access profile</b> reviews"],say:"Common certification types are manager, source owner, search-based, role composition and access profile reviews. Pick the type that matches who knows the access best."},
+{h:"Policy types",p:["<b>Separation of Duties (SoD)</b> policies stop toxic combinations","Defined on <b>access items</b> or <b>entitlements</b>","Violations are flagged on requests and can be reviewed"],say:"Policies in this exam are separation of duties policies. They stop people from holding conflicting access, such as being able to both create and approve payments. They can be defined on access items or on entitlements, and violations are flagged."}],
+q:[{q:"Who is best placed to certify the accounts on a specific application?",o:["A source owner campaign","A manager campaign only","No one","A report admin"],a:0,w:"Source owner campaigns put the review with the person who knows that application."}]},
+
+{t:"7. Sources",s:[
+{h:"Source purpose",p:["<b>Authoritative</b>: creates identities, usually HR","<b>Non-authoritative</b>: holds accounts and access for correlation","Every source has an <b>owner</b> and a connector"],say:"An authoritative source, usually HR, creates identities. Non-authoritative sources hold the accounts and access that get correlated to those identities. Each source has an owner and a connector."},
+{h:"Aggregation",p:["<b>Account aggregation</b> reads accounts","<b>Entitlement aggregation</b> reads groups and permissions","Aggregate entitlements <b>before</b> accounts for best results","Optimised aggregation processes only changes where supported"],say:"Account aggregation reads accounts from a source. Entitlement aggregation reads the groups and permissions. It is best to aggregate entitlements before accounts. Some connectors support optimised aggregation, which only processes changes."},
+{h:"Correlation and uncorrelated accounts",p:["Correlation matches an account to an <b>identity</b> using a rule","No match gives an <b>uncorrelated account</b>","Fix the <b>correlation configuration</b> or correlate manually"],say:"Correlation matches an account to an identity using attributes you configure. If nothing matches, the account stays uncorrelated. Fix the correlation configuration, or correlate the account manually."},
+{h:"Account deletion and aggregation",p:["An account missing from a later aggregation is treated as <b>removed</b>","Lifecycle state or provisioning can also <b>delete or disable</b> accounts","Check aggregation results before concluding deletion happened"],say:"If an account no longer appears in a later aggregation, it is treated as removed from the source. Accounts can also be disabled or deleted by lifecycle state changes and provisioning. Check the aggregation results before assuming what happened."},
+{h:"Connector types and source errors",p:["<b>Direct</b> connectors vs those that run through a <b>VA</b>","Check source health, then the <b>Events</b> search for source errors","Test connection first, then aggregation details"],say:"Some connectors talk to the target directly from the cloud, and others run through a virtual appliance. For source errors, check source health, search events for the error, and use test connection and aggregation details to narrow it down."}],
+q:[{q:"Accounts aggregate but none link to identities. What is the most likely cause?",o:["The correlation configuration does not match","The VA is off","Lifecycle states are missing","Workflows are disabled"],a:0,w:"Accounts that arrive but do not match any identity are uncorrelated, so check correlation."}]},
+
+{t:"8. General IGA Knowledge",s:[
+{h:"IGA and compliance",p:["<b>IGA</b>: Identity Governance and Administration","Manage who has access, prove it is appropriate, and <b>audit</b> it","Supports <b>compliance</b> with regulations and internal policy"],say:"IGA stands for Identity Governance and Administration. It is about managing who has access, proving that access is appropriate, and auditing it, which supports compliance with regulations and internal policy."},
+{h:"Authentication vs authorisation",p:["<b>Authentication</b>: who are you?","<b>Authorisation</b>: what are you allowed to do?","IGA mostly governs authorisation, meaning the access itself"],say:"Authentication answers who you are. Authorisation answers what you are allowed to do. IGA is mostly about governing authorisation, meaning the access people hold."},
+{h:"Federation and methods",p:["<b>Federation</b>: trust between systems so one login works across them, typically SAML or OIDC","Methods: <b>passwords, MFA, SSO, certificates, biometrics</b>","MFA combines more than one factor"],say:"Federation is a trust relationship between systems, usually using SAML or OpenID Connect, so one login can be used across them. Authentication methods include passwords, multi-factor authentication, single sign-on, certificates and biometrics."}],
+q:[{q:"Which statement is correct?",o:["Authorisation proves who you are","Authentication decides what you may do","Authentication proves who you are; authorisation decides what you may do","They mean the same thing"],a:2,w:"Authenticate first, then authorise."}]}
+];
+var cur=0,sc=0,playing=false,tok=0,tm=null;
+var $=function(i){return document.getElementById(i)};
+function tabs(){var h="";L.forEach(function(x,i){h+='<button class="tab" role="tab" aria-selected="'+(i==cur)+'" data-i="'+i+'">'+x.t+(x.done?'<span class="d"></span>':'')+'</button>'});$("tabs").innerHTML=h;
+[].forEach.call(document.querySelectorAll(".tab"),function(b){b.onclick=function(){stop();cur=+b.dataset.i;sc=0;tabs();show()}})}
+function show(){var l=L[cur];$("cnt").textContent=sc<l.s.length?"Scene "+(sc+1)+" / "+l.s.length:"Quick check";$("prog").style.width=((Math.min(sc,l.s.length))/l.s.length*100)+"%";
+if(sc>=l.s.length){quiz();return}
+var s=l.s[sc],h='<div class="kicker">'+l.t+'</div><h2>'+s.h+'</h2><ul>';s.p.forEach(function(p,i){h+='<li style="animation-delay:'+(.3+i*.35)+'s">'+p+'</li>'});h+='</ul>';
+$("screen").innerHTML=h;$("cap").textContent=s.say}
+function quiz(){var l=L[cur],q=l.q[0],h='<div class="quiz"><div class="kicker">'+l.t+' · check</div><h3>'+q.q+'</h3>';
+q.o.forEach(function(o,i){h+='<button class="opt" data-i="'+i+'">'+o+'</button>'});h+='<div class="why" id="why"></div><button class="btn" id="nx" style="display:none">'+(cur<L.length-1?'Next topic &rarr;':'Replay topic')+'</button></div>';
+$("screen").innerHTML=h;$("cap").textContent="Pick the best answer.";
+[].forEach.call(document.querySelectorAll(".opt"),function(b){b.onclick=function(){var i=+b.dataset.i;[].forEach.call(document.querySelectorAll(".opt"),function(x){x.disabled=true;if(+x.dataset.i==q.a)x.classList.add("ok")});if(i!=q.a)b.classList.add("bad");$("why").textContent=q.w;l.done=true;tabs();$("nx").style.display="inline-block";$("nx").onclick=function(){if(cur<L.length-1){cur++}sc=0;tabs();show()}}})}
+function stop(){playing=false;tok++;clearTimeout(tm);try{speechSynthesis.cancel()}catch(e){}$("play").innerHTML="&#9654; Play"}
+function go(d){tok++;clearTimeout(tm);try{speechSynthesis.cancel()}catch(e){}var n=L[cur].s.length;sc=Math.max(0,Math.min(n,sc+d));show();if(playing)say()}
+function say(){var l=L[cur];if(sc>=l.s.length){playing=false;$("play").innerHTML="&#9654; Play";return}
+var my=++tok,txt=l.s[sc].say,adv=function(){if(my!=tok||!playing)return;tm=setTimeout(function(){if(my!=tok||!playing)return;sc++;show();say()},900)};
+try{var u=new SpeechSynthesisUtterance(txt);u.rate=+$("rate").value;u.onend=adv;u.onerror=function(){fallback()};speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){fallback()}
+function fallback(){if(my!=tok)return;tm=setTimeout(adv,Math.max(3500,txt.length*55/ +$("rate").value))}}
+$("play").onclick=function(){if(playing){stop();return}if(sc>=L[cur].s.length){sc=0;show()}playing=true;$("play").innerHTML="&#10074;&#10074; Pause";say()};
+$("prev").onclick=function(){go(-1)};$("next").onclick=function(){go(1)};
+document.addEventListener("keydown",function(e){if(e.key=="ArrowRight")go(1);if(e.key=="ArrowLeft")go(-1);if(e.key==" "&&e.target.tagName!="BUTTON"){e.preventDefault();$("play").click()}});
+tabs();show();
+</script>
+</body>
+</html>

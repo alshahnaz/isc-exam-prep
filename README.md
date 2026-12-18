@@ -11,3 +11,5 @@ Open `index.html` via GitHub Pages. Progress is saved in each browser separately
 All questions are original practice items, not real exam content.
 
 - `video-lessons/` has 8 narrated lessons, one per exam topic, each with a quick check. Open `video-lessons/index.html` via GitHub Pages.
+
+- `practice-review.md` has reworded Yes/No review items from a 99-question practice run, with answers checked against SailPoint docs.

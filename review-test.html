@@ -50,7 +50,7 @@ function intro(){
   <h1>ISC admin exam simulation</h1>
   <p>This works like the SailPoint Identity Security Administrator exam:</p>
   <ul>
-    <li><b>Up to ${MAX_Q} questions</b>, picked at random from ${ITEMS.length} items, with a <b>${MINUTES}-minute</b> timer.</li>
+    <li><b>Full exam:</b> all ${ITEMS.length} questions in random order. <b>Real exam size:</b> ${MAX_Q} questions and a ${MINUTES}-minute timer, like SailPoint's exam.</li>
     <li><b>DOMC format:</b> each question shows its options <b>one at a time</b>. Answer <b>Yes</b> if the option is correct, <b>No</b> if it isn't.</li>
     <li>Question types: <b>scenario multiple choice</b> (one correct option), <b>select all that apply</b> (judge every option), and <b>single statements</b> (is it valid?).</li>
     <li>For one-answer questions, the question ends as soon as you say Yes to an option. A wrong answer on any option ends the question as incorrect.</li>
@@ -59,15 +59,16 @@ function intro(){
   </ul>
   ${hist.length ? `<p class="mute">Last attempts: ${hist.slice(-5).map(h=>`${h.pct}%`).join(' · ')}</p>` : ''}
   <label class="c"><input type="checkbox" id="practice"> Practice mode (show the answer after each question, no timer)</label>
-  <div class="row" style="margin-top:16px"><button class="primary" onclick="begin()">Start exam</button></div>
+  <div class="row" style="margin-top:16px"><button class="primary" onclick="begin(true)">Full exam: all ${ITEMS.length} questions (${Math.ceil(MINUTES*ITEMS.length/MAX_Q)} min)</button><button onclick="begin(false)">Real exam size: ${MAX_Q} questions (${MINUTES} min)</button></div>
   <p class="mute" style="font-size:.82rem;margin-top:18px">Reworded practice items, not real exam content. SailPoint doesn't publish a pass mark, so the result shows your percentage only.</p>
   </div>`;
 }
-function begin(){
+function begin(full){
   const practice = document.getElementById('practice').checked;
   const sc = ITEMS.filter(q=>q.options.length>1), st = shuffle(ITEMS.filter(q=>q.options.length===1));
-  const qs = shuffle(sc.concat(st.slice(0, Math.max(0, MAX_Q - sc.length)))).slice(0, MAX_Q).map(q => ({...q, opts: shuffle(q.options)}));
-  E = { qs, i:0, oi:0, practice, results:[], end: Date.now() + MINUTES*60000, seen:[] };
+  const qs = (full ? shuffle(ITEMS) : shuffle(sc.concat(st.slice(0, Math.max(0, MAX_Q - sc.length)))).slice(0, MAX_Q)).map(q => ({...q, opts: shuffle(q.options)}));
+  const mins = full ? Math.ceil(MINUTES * ITEMS.length / MAX_Q) : MINUTES;
+  E = { qs, i:0, oi:0, practice, results:[], end: Date.now() + mins*60000, seen:[] };
   if (!practice){ clearInterval(tick); tick = setInterval(updTimer, 1000); }
   window.onbeforeunload = () => E && E.i < E.qs.length ? 'Leave the exam?' : undefined;
   render();

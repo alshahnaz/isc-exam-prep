@@ -13,4 +13,4 @@ All questions are original practice items, not real exam content.
 - `video-lessons/` has 8 narrated lessons, one per exam topic, each with a quick check. Open `video-lessons/index.html` via GitHub Pages.
 
 - `practice-review.md` has reworded Yes/No review items from a 99-question practice run, with answers checked against SailPoint docs.
-- `review-test.html` is the same review as a test: Yes/No questions with instant answers, a score and a "retry missed" option.
+- `review-test.html` is an exam simulation in the real DOMC format: up to 74 questions, 120-minute timer, options one at a time, no going back. Mixes scenario multiple choice, select-all and single-statement questions.
